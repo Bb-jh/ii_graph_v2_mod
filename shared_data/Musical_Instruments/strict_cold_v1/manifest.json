@@ -1,0 +1,70 @@
+{
+  "version": "strict_cold_v1",
+  "source": "shared_data/Musical_Instruments/5core_v2",
+  "seed": 42,
+  "policy": {
+    "release_time": "first interaction timestamp",
+    "cold_frac": 0.1,
+    "val_frac": 0.1,
+    "user_fracs": [
+      0.5,
+      0.25,
+      0.25
+    ],
+    "test": "first post-cutoff event per user; history = pre-cutoff events",
+    "valid": "last pre-cutoff event per user"
+  },
+  "cutoff_ts": 1614219117,
+  "items": {
+    "total": 24587,
+    "fit": 19915,
+    "val": 2213,
+    "cold": 2459,
+    "warm_items_never_in_train": 0
+  },
+  "events": {
+    "total": 511836,
+    "pre_cutoff": 399093,
+    "post_cutoff": 112743,
+    "train": 347944,
+    "valid": 51149,
+    "test": 22572
+  },
+  "test_targets": {
+    "cold": 2548,
+    "warm": 20024,
+    "by_user_split": {
+      "U1": 11292,
+      "U2": 5682,
+      "U3": 5598
+    },
+    "cold_by_user_split": {
+      "U1": 1287,
+      "U2": 630,
+      "U3": 631
+    }
+  },
+  "users": {
+    "total": 57439,
+    "users_single_hist_train_only": 1848,
+    "eval_users_dropped_no_history": 4442,
+    "by_split": {
+      "U1": 28695,
+      "U2": 14330,
+      "U3": 14414
+    }
+  },
+  "leakage_audit": "PASS: no cold item and no post-cutoff event in train/valid; all test targets released by their timestamp",
+  "caveats": [
+    "5-core property is not re-enforced after the time split",
+    "only the first post-cutoff event per user is evaluated",
+    "val items are tags only; their events remain in train"
+  ],
+  "file_sha256": {
+    "train.jsonl": "0cd01343b8fdb1337b67e8bfd5733d49310bf2c64ba863cc3c1376bf5be80359",
+    "valid.jsonl": "71b6c2e1f40eaf170f2335a75c2fa5a9084ad85e9159ee7e71b9894936719288",
+    "test.jsonl": "0efbccefe2e8b4de3b6893e0f0baba458b91587aa1aa07bfb8e5432825e10e24",
+    "item_split.tsv": "5852fa6d68e581035158337f3f03036e2e6d967bd02edac8e1c0706b6ae7c47e",
+    "user_split.tsv": "ed2aa54cce224241a06c1d37fc7bd0cd8c97516f9e33c6c75f47df5027d86139"
+  }
+}

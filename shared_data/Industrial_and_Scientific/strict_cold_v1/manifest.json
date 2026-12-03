@@ -1,0 +1,70 @@
+{
+  "version": "strict_cold_v1",
+  "source": "shared_data/Industrial_and_Scientific/5core_v2",
+  "seed": 42,
+  "policy": {
+    "release_time": "first interaction timestamp",
+    "cold_frac": 0.1,
+    "val_frac": 0.1,
+    "user_fracs": [
+      0.5,
+      0.25,
+      0.25
+    ],
+    "test": "first post-cutoff event per user; history = pre-cutoff events",
+    "valid": "last pre-cutoff event per user"
+  },
+  "cutoff_ts": 1659219949,
+  "items": {
+    "total": 25848,
+    "fit": 20937,
+    "val": 2326,
+    "cold": 2585,
+    "warm_items_never_in_train": 0
+  },
+  "events": {
+    "total": 412947,
+    "pre_cutoff": 344282,
+    "post_cutoff": 68665,
+    "train": 297113,
+    "valid": 47169,
+    "test": 14162
+  },
+  "test_targets": {
+    "cold": 2187,
+    "warm": 11975,
+    "by_user_split": {
+      "U1": 7046,
+      "U2": 3536,
+      "U3": 3580
+    },
+    "cold_by_user_split": {
+      "U1": 1080,
+      "U2": 521,
+      "U3": 586
+    }
+  },
+  "users": {
+    "total": 50985,
+    "users_single_hist_train_only": 1133,
+    "eval_users_dropped_no_history": 2683,
+    "by_split": {
+      "U1": 25405,
+      "U2": 12861,
+      "U3": 12719
+    }
+  },
+  "leakage_audit": "PASS: no cold item and no post-cutoff event in train/valid; all test targets released by their timestamp",
+  "caveats": [
+    "5-core property is not re-enforced after the time split",
+    "only the first post-cutoff event per user is evaluated",
+    "val items are tags only; their events remain in train"
+  ],
+  "file_sha256": {
+    "train.jsonl": "48c82e70e827fc66fdefd0eda321f35c1c59d2e317a66849b1dddaff2c52f58a",
+    "valid.jsonl": "e34a054edba665ac474a4817c282c19b0a829a333b96bdff0c65f148840af478",
+    "test.jsonl": "9049168d7a3d1b15219b98d857a5c0f9a2697837fcc371bb094a385b3e1ced84",
+    "item_split.tsv": "19c0972efd465e5fbd34e5ac3f22dc8326eee1284ea140e494514d38eceb352f",
+    "user_split.tsv": "f0c31a9a410e8afe31db1f34105590ac83b96ad11b37fb7abb60cb48890516b3"
+  }
+}
