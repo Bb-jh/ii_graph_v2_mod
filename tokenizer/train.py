@@ -5,14 +5,18 @@ import math
 import numpy as np
 from sklearn.cluster import KMeans
 import torch
+from torch.nn import functional as F
 
 from scripts._stage import read, write
-from tokenizer.model import Tokenizer, alignment
+from tokenizer.model import Tokenizer, alignment, distances
 
 
 def content_tensors(out, device):
     with np.load(out / "content.npz") as content:
-        return tuple(torch.as_tensor(content[key], device=device) for key in ("text", "image"))
+        return tuple(
+            F.normalize(torch.as_tensor(content[key], device=device), dim=1)
+            for key in ("text", "image")
+        )
 
 
 def batches(item_indices, paths, parent_depth, size, rng):
@@ -38,6 +42,34 @@ def initialize(model, text, image, warm, rng, seed, cfg):
         centers = kmeans.cluster_centers_
         book.copy_(torch.as_tensor(centers[np.arange(len(book)) % k], device=book.device))
         residual -= centers[labels]
+
+
+@torch.no_grad()
+def reset_dead_codes(model, text, image, warm, optimizer, rng, batch_size):
+    """Refresh unused entries using current warm residuals and report both usages."""
+    batches = [warm[start:start + batch_size] for start in range(0, len(warm), batch_size)]
+    encoded = [model.encode(text[rows], image[rows]) for rows in batches]
+    after, reset_counts = [], []
+    state = optimizer.state.get(model.codebooks, {})
+    residuals = encoded
+    for level, book in enumerate(model.codebooks):
+        assigned = [distances(residual, book).argmin(dim=1) for residual in residuals]
+        codes = torch.cat(assigned)
+        dead = (torch.bincount(codes, minlength=len(book)) == 0).nonzero().flatten()
+        reset_counts.append(dead.numel())
+        if dead.numel():
+            pick = rng.choice(len(warm), dead.numel(), replace=dead.numel() > len(warm))
+            book[dead] = torch.cat(residuals)[pick]
+            for key in ("exp_avg", "exp_avg_sq", "max_exp_avg_sq"):
+                if key in state:
+                    state[key][level, dead] = 0
+            assigned = [distances(residual, book).argmin(dim=1) for residual in residuals]
+        after.append(torch.cat(assigned))
+        # Later codebooks must use the residuals of the refreshed prefix.
+        residuals = [residual - book[code] for residual, code in zip(residuals, assigned)]
+
+    post_reset = torch.stack(after, dim=1).cpu().numpy()
+    return post_reset, reset_counts
 
 
 def code_stats(codes, k):
@@ -92,11 +124,16 @@ def execute(cfg, out, device):
             epoch_codes.append(codes.detach().cpu().numpy())
             for name, value in (("loss", loss), ("recon_error", recon), ("tree_loss", tree)):
                 totals[name] += value.item() * len(rows)
+        final_codes, reset_counts = reset_dead_codes(
+            model, text, image, warm, optimizer, rng, settings["batch_size"],
+        )
         report = {
             "epoch": epoch + 1, "tree_loss_active": active,
             "valid_anchor_ratios": (anchors / len(warm)).cpu().tolist(),
             **{name: value / len(warm) for name, value in totals.items()},
-            **code_stats(np.concatenate(epoch_codes), settings["codewords"]),
+            "during_training": code_stats(np.concatenate(epoch_codes), settings["codewords"]),
+            "dead_codes_reset": reset_counts,
+            **code_stats(final_codes, settings["codewords"]),
         }
         logs.append(report)
         print(report, flush=True)

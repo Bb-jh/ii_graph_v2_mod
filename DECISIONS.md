@@ -15,6 +15,15 @@
 | Ablation | `global_negative`는 다른 parent의 아이템을 negative 후보로 추가하고 prefix 조건은 유지한다. `text_only`는 tokenizer의 vision 경로와 vision reconstruction을 제거하며 teacher는 동일하게 유지한다. | Ablation이 바꾸는 개별 요소를 고정한다. |
 | 재실행 | 각 단계는 프로젝트 결과 디렉터리의 파일과 완료 표식을 확인하고 동일 설정이면 건너뛴다. 동일 run을 잠금으로 직렬화하고 상위 단계를 다시 만들면 하위 완료 표식을 지운다. | 중단된 실행과 산출물 재사용을 지원한다. |
 
+## Smoke 피드백 반영
+
+| 원래 설계 | 적용 구현 | 이유 |
+|---|---|---|
+| CLIP 입력과 K-means 초기화 | Text/image 행별 L2 정규화를 학습과 SID 생성에 공유한다. 누락 이미지의 zero vector는 그대로 유지한다. Tokenizer lr은 0.0001로 낮췄다. | 기존 CLIP은 이미 단위 노름에 가까웠고, 이전 smoke에서 학습 후 codebook 붕괴를 확인했다. |
+| Codebook 사용률 유지 | 매 epoch 마지막 encoder로 warm 아이템을 다시 인코딩한다. 각 level의 미사용 코드만 현재 residual로 교체하고 해당 코드의 AdamW 모멘트를 초기화한다. 앞 level을 교체한 뒤의 residual로 다음 level을 검사한다. | 학습 도중 여러 가중치 상태에서 모은 code usage만으로 저장 시점의 dead code를 판별할 수 없다. |
+| Depth별 Holm, permutation 200회 | Permutation 10,000회, Holm family는 유지한다. | 최대 depth 3에서 parent×λ 후보가 최대 `8²×4 = 256`개다. 최소 p값 `1/10001`은 가장 엄격한 기준 `0.05/256`보다 작다. |
+| 전체 warm valid의 epoch별 평가 | 최대 3,000명을 한 번 seed로 샘플링하고 첫·마지막 및 매 2 epoch 평가에 같은 표본을 사용한다. | 평가 비용을 제한하면서 체크포인트의 NDCG@10을 같은 사용자 표본에서 비교한다. 최종 test는 전수 평가한다. |
+
 ## 변경 파일
 
 - 실행 코드를 추가한 경로는 `data/`, `teacher/`, `tokenizer/`, `sid/`, `recommender/`, `scripts/`.

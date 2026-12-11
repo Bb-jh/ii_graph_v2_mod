@@ -21,31 +21,60 @@ Smoke 설정은 실제 Industrial 5-core의 2,000명 사용자, 최대 teacher d
 tokenizer 2 epoch, T5 1 epoch를 사용한다. CPU 실행 시간을 줄이기 위해
 smoke의 T5만 1층·hidden 32로 축소했다. 모든 smoke 지표는 실행 검증용이다.
 
-### glis2 전체 학습
+### glis2 실행 순서
+
+패치 첫 적용은 `d8af61d`를 기준으로 새 브랜치에서 `git am dream-semester-rch-v2.patch`를
+실행한다. 이전 패치가 이미 적용된 브랜치에는 v2의 두 번째 커밋만 적용한다.
 
 ```bash
-shell env
 conda activate graphrec
 # glis2에 맞는 CUDA PyTorch가 설치된 가상환경에서 실행
 python -m pip install -r requirements.txt
 git lfs pull --include="shared_data/Industrial_and_Scientific/5core_v2/*.npz"
-scripts/run_all.sh --config configs/industrial.yaml --gpu 0
+python scripts/prepare_data.py --config configs/smoke.yaml
+python scripts/build_teacher.py --config configs/smoke.yaml
+python scripts/train_tokenizer.py --config configs/smoke.yaml --gpu 0
+python scripts/generate_sid.py --config configs/smoke.yaml --gpu 0
+python tests/check_smoke.py --sid-only
 ```
 
-`run_all.sh` 기본 모드는 `nohup`으로 실행하고 PID와
-`results/logs/<config>.<id>.log` 위치를 출력한다. GPU 번호는 현재 환경에서
-보이는 CUDA 인덱스를 사용한다. 수동 재시작 시에도 각 단계는 같은 설정으로
-완료된 산출물이 있으면 건너뛴다. 입력이나 설정, 구현을 바꿔 새로 실행하려면
-YAML의 `run` 이름을 새 값으로 지정한다.
+Smoke의 최종 4-code 통계가 level-1 perplexity > 10, prefix collision < 50%를
+만족하면 Industrial teacher까지 진행한다.
 
 ```bash
 python scripts/prepare_data.py --config configs/industrial.yaml
 python scripts/build_teacher.py --config configs/industrial.yaml
-python scripts/train_tokenizer.py --config configs/industrial.yaml --gpu 0
-python scripts/generate_sid.py --config configs/industrial.yaml
-python scripts/train_recommender.py --config configs/industrial.yaml --gpu 0
-python scripts/evaluate.py --config configs/industrial.yaml
 ```
+
+`results/Industrial_and_Scientific/rch_v2/tree.json`에서 root의 `selected`를
+확인한다. `selected`가 비어 있으면 후보별 `p_holm`과 `R`을 확인하고,
+tree-guided 실험은 여기서 보류한다. Root가 통과하면 tokenizer를 학습한다.
+
+```bash
+python scripts/train_tokenizer.py --config configs/industrial.yaml --gpu 0
+```
+
+`tokenizer_log.json`에서 초기화 교체 뒤의 level별 perplexity·collision,
+`dead_codes_reset`, warmup 이후의 `valid_anchor_ratios`를 확인한 후 SID와
+추천 단계를 실행한다. Anchor 비율이 계속 0이면 tree loss가 적용된 배치가
+없으므로 tree guidance의 효과 비교를 보류한다.
+
+```bash
+python scripts/generate_sid.py --config configs/industrial.yaml --gpu 0
+# collisions.json에서 최종 prefix 통계와 최다 충돌 그룹 크기 확인
+python scripts/train_recommender.py --config configs/industrial.yaml --gpu 0
+python scripts/evaluate.py --config configs/industrial.yaml --gpu 0
+```
+
+비교표에는 같은 분할·seed·검증 표본을 쓰는 `configs/rq_only.yaml`을 사용한다.
+두 번째 GPU가 있으면 `scripts/run_all.sh --config configs/rq_only.yaml --gpu 1`로
+별도 실행할 수 있다. 기존 5-core baseline은 시간 분할이 달라 지표를 직접 비교할 수 없다.
+
+`run_all.sh` 기본 모드는 `nohup`으로 실행하고 PID와
+`results/logs/<config>.<id>.log` 위치를 출력한다. GPU 번호는 현재 환경에서
+보이는 CUDA 인덱스를 사용한다. 각 단계는 같은 설정으로 완료된 산출물이 있으면
+건너뛴다. 설정이나 입력을 바꾼 실험에는 YAML의 `run` 이름을 새 값으로 지정한다.
+이번 설정은 `rch_v2`, `smoke_v2`, `rq_only_v2` 경로를 사용한다.
 
 다른 카테고리는 `configs/industrial.yaml`을 상속하고 `dataset`,
 `data.interactions`, `data.embeddings`를 지정한다. 입력 경로에는
@@ -67,7 +96,7 @@ zero vector로 저장하고 감사 파일에 기록한다.
 |---|---|---|
 | 데이터 준비 | Amazon JSONL 및 CLIP NPZ | `events.json`의 인덱스 배열과 `[user,item,timestamp]` 이벤트, `content.npz`의 text/image 행렬, `data_audit.json` |
 | RCH teacher | warm train, U1/U2, fit/val, CLIP | `tree.json`의 후보·채택 통계, `item_paths.json`의 fit 아이템별 path/depth, `teacher_summary.json`의 depth·통과 통계 |
-| Tokenizer | warm CLIP, fit 경로 | `tokenizer.pt` state dict, `tokenizer_log.json`의 reconstruction·anchor 비율·perplexity·collision |
+| Tokenizer | warm CLIP, fit 경로 | `tokenizer.pt` state dict, `tokenizer_log.json`의 reconstruction·anchor 비율·perplexity·collision·dead-code 교체 수 |
 | SID | CLIP, tokenizer, 최초 시각 및 cold 플래그 | `item2sid.json`의 아이템별 5개 정수, `collisions.json` |
 | T5 | warm train history, SID, warm valid | `recommender.pt` best state dict, `recommender_log.json` |
 | 평가 | checkpoint, SID, warm train history, test | `metrics.json`의 warm/cold HR·Recall·NDCG, test count, teacher 요약과 collision 통계 |
@@ -85,7 +114,7 @@ prefix를 만들고, 같은 prefix 안에서 warm을 등장 시각순으로 먼�
 cold에 다음 dedup 번호를 부여한다. 새 아이템의 prefix는 CLIP에서 바로 만들 수
 있고, 다섯 번째 토큰은 현재 catalog의 prefix별 다음 빈 번호를 사용한다.
 
-T5는 warm train의 다음 아이템 예제를 사용한다. 검증은 warm 후보 catalog,
+T5는 warm train의 다음 아이템 예제를 사용한다. 체크포인트 검증은 seed로 고정한 최대 3,000명의 warm valid 사용자에 대해 첫·마지막 및 매 2 epoch에 수행한다. 검증은 warm 후보 catalog,
 테스트는 warm과 cold를 합친 후보 catalog에서 동일한 trie beam search를 쓴다.
 Valid와 test 모두 warm train history를 입력한다. 테스트 지표의 warm/cold
 구분은 정답 아이템 기준이며, 단일 정답이므로 HR과 Recall은 같다. 결과가
@@ -96,10 +125,10 @@ Valid와 test 모두 warm train history를 입력한다. 테스트 지표의 war
 | 부분 | Industrial 설정 | Smoke 변경값 |
 |---|---|---|
 | 데이터 | seed 42, cold 마지막 10%, U1/U2/U3 60/20/20, warm fit/val 80/20 | 사용자 2,000명 |
-| Teacher | depth 3, SVD rank ≤64, k 2–8, 최소 child 20, λ 0/0.1/0.3/1, 5-fold OOF, 최대 10회, permutation 200회, Holm α 0.05 | depth 2 |
-| Tokenizer | branch 128, hidden 256, 4×256 codes, commitment 0.25, batch 512, lr 0.001, 30 epochs | hidden 128, batch 256, K-means 표본 2,048, 2 epochs |
+| Teacher | depth 3, SVD rank ≤64, k 2–8, 최소 child 20, λ 0/0.1/0.3/1, 5-fold OOF, 최대 10회, permutation 10,000회, Holm α 0.05 | depth 2 |
+| Tokenizer | branch 128, hidden 256, 4×256 codes, commitment 0.25, batch 512, lr 0.0001, 30 epochs | hidden 128, batch 256, K-means 표본 2,048, 2 epochs |
 | Tree loss | τ 0.1, level weights 0.1/0.5/0.5, anchor 분모 하한 8, entropy weight 0.01, warmup 20% | 동일 |
-| T5 | encoder/decoder 각 4층, hidden 128, history 20, beam 20, batch 128, lr 0.001, 15 epochs | 각 1층, hidden 32, FF 64, dropout 0, 1 epoch |
+| T5 | encoder/decoder 각 4층, hidden 128, history 20, beam 20, batch 128, lr 0.001, 15 epochs, valid 최대 3,000명·2 epoch 간격 | 각 1층, hidden 32, FF 64, dropout 0, 1 epoch |
 | 평가 | HR/Recall/NDCG @5/10/20 | 동일 |
 
 Ablation은 `configs/{rq_only,teacher_behavior_only,flat_teacher,global_negative,no_prefix_condition,text_only}.yaml`에 있다. 설계 선택 및 legacy 이동은 [DECISIONS.md](DECISIONS.md)에 정리했다.

@@ -6,6 +6,7 @@ import numpy as np
 import torch
 from threadpoolctl import threadpool_limits
 
+from recommender.train import validation_sample
 from scripts._stage import config
 from teacher.build import candidate_splits, edges, holm, matrix
 from tokenizer.model import alignment
@@ -32,6 +33,20 @@ class TeacherTests(unittest.TestCase):
         self.assertEqual(len(candidates), 1)
         self.assertLessEqual(candidates[0]["p_holm"], settings["alpha"])
         self.assertGreater(candidates[0]["R"], 0)
+
+
+class ValidationTests(unittest.TestCase):
+    def test_validation_sample_is_fixed_and_excludes_cold_targets(self):
+        rows = [(user, user % 5, user) for user in range(100)]
+        sample = validation_sample(rows, {0}, 12, 42)
+        self.assertEqual(sample, validation_sample(rows, {0}, 12, 42))
+        self.assertEqual(len({u for u, _, _ in sample}), 12)
+        self.assertTrue(all(item != 0 for _, item, _ in sample))
+
+    def test_permutation_budget_supports_worst_case_holm_threshold(self):
+        cfg = CONFIG["teacher"]
+        max_candidates = cfg["max_clusters"] ** (cfg["depth"] - 1) * len(cfg["lambdas"])
+        self.assertLessEqual(1 / (cfg["permutations"] + 1), cfg["alpha"] / max_candidates)
 
 
 class AlignmentTests(unittest.TestCase):

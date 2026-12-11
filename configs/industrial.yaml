@@ -1,5 +1,5 @@
 dataset: Industrial_and_Scientific
-run: rch
+run: rch_v2
 seed: 42
 threads: 4
 results_dir: results
@@ -20,7 +20,7 @@ teacher:
   lambdas: [0.0, 0.1, 0.3, 1.0]
   folds: 5
   iterations: 10
-  permutations: 200
+  permutations: 10000
   alpha: 0.05
   logistic_c: 1.0
   logistic_iterations: 300
@@ -32,7 +32,7 @@ tokenizer:
   codewords: 256
   epochs: 30
   batch_size: 512
-  lr: 0.001
+  lr: 0.0001
   commitment: 0.25
   temperature: 0.1
   entropy_temperature: 1.0
@@ -57,6 +57,8 @@ recommender:
   epochs: 15
   batch_size: 128
   eval_batch_size: 32
+  max_valid_users: 3000
+  valid_every: 2
   lr: 0.001
   beam: 20
 evaluation:

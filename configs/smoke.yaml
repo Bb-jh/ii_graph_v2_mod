@@ -1,5 +1,5 @@
 extends: industrial.yaml
-run: smoke
+run: smoke_v2
 data:
   max_users: 2000
 teacher:
@@ -17,3 +17,6 @@ recommender:
   dropout: 0.0
   batch_size: 128
   eval_batch_size: 48
+smoke_checks:
+  min_level1_perplexity: 10
+  max_collision_rate: 0.5

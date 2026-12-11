@@ -1,4 +1,5 @@
 """Verify the finished smoke artifacts against pipeline invariants."""
+import argparse
 import math
 from pathlib import Path
 import sys
@@ -10,6 +11,21 @@ import numpy as np
 from recommender.evaluate import histories
 from recommender.train import examples
 from scripts._stage import STAGES, config, read, ready, write
+from tokenizer.train import code_stats
+
+
+def check_sids(out, cfg):
+    assert ready(out, "generate_sid"), "generate_sid"
+    data = read(out / "events.json")
+    sids = read(out / "item2sid.json")
+    assert set(sids) == set(data["items"])
+    values = {tuple(value) for value in sids.values()}
+    assert len(values) == len(sids) and all(len(value) == 5 for value in values)
+    quality = code_stats(np.asarray(list(sids.values()))[:, :-1], cfg["tokenizer"]["codewords"])
+    thresholds = cfg["smoke_checks"]
+    assert quality["perplexity"][0] > thresholds["min_level1_perplexity"], quality
+    assert quality["collision_rate"] < thresholds["max_collision_rate"], quality
+    return sids, quality
 
 
 def check(out, cfg):
@@ -38,11 +54,11 @@ def check(out, cfg):
     recommender = read(out / "recommender_log.json")
     assert recommender["cold_training_events"] == 0
     assert recommender["train_examples"] == len(examples(histories(data)))
-    sids = read(out / "item2sid.json")
-    assert set(sids) == set(data["items"])
-    values = {tuple(value) for value in sids.values()}
-    assert len(values) == len(sids) and all(len(value) == 5 for value in values)
+    sids, quality = check_sids(out, cfg)
+    thresholds = cfg["smoke_checks"]
     metrics = read(out / "metrics.json")
+    assert quality == {key: metrics["collisions"][key] for key in quality}
+    assert metrics["checkpoint_selection"]["warm_valid_targets"] == recommender["validation"]["sampled_warm_users"]
     assert metrics["seed"] == cfg["seed"]
     assert metrics["cold_test"]["count"] == sum(i in cold for _, i, _ in test)
     assert metrics["warm_test"]["count"] + metrics["cold_test"]["count"] == len(test)
@@ -50,12 +66,21 @@ def check(out, cfg):
         "stages_complete": len(STAGES), "users": 2000, "items": len(sids),
         "split_intersections": 0, "heldout_training_events": 0, "cold_training_events": 0,
         "tokenizer_behavior_inputs": 0, "finite_tree_loss": True, "duplicate_sids": 0,
-        "sid_token_count": 5, "valid_anchor_ratios": [e["valid_anchor_ratios"] for e in log["epochs"]],
+        "sid_token_count": 5, "sid_prefix_quality": quality, "quality_thresholds": thresholds,
+        "valid_anchor_ratios": [e["valid_anchor_ratios"] for e in log["epochs"]],
     })
 
 
 if __name__ == "__main__":
-    cfg = config(ROOT / "configs" / "smoke.yaml")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, default=ROOT / "configs" / "smoke.yaml")
+    parser.add_argument("--sid-only", action="store_true")
+    args = parser.parse_args()
+    cfg = config(args.config)
     out = ROOT / cfg["results_dir"] / cfg["dataset"] / cfg["run"]
-    check(out, cfg)
-    print("Smoke artifact checks passed")
+    if args.sid_only:
+        sids, quality = check_sids(out, cfg)
+        print(f"SID checks passed for {len(sids)} items: {quality}")
+    else:
+        check(out, cfg)
+        print("Smoke artifact checks passed")

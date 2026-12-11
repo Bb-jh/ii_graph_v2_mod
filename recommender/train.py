@@ -11,6 +11,15 @@ def examples(sequences):
     return [(user, position) for user, items in sequences.items() for position in range(1, len(items))]
 
 
+def validation_sample(rows, cold, limit, seed):
+    eligible = [row for row in rows if row[1] not in cold]
+    if limit is None or len(eligible) <= limit:
+        return eligible
+    rng = np.random.default_rng(seed)
+    positions = sorted(rng.choice(len(eligible), limit, replace=False))
+    return [eligible[i] for i in positions]
+
+
 def execute(cfg, out, device):
     torch.manual_seed(cfg["seed"])
     torch.set_num_threads(cfg["threads"])
@@ -24,7 +33,10 @@ def execute(cfg, out, device):
         raise ValueError("No next-item training examples after filtering cold interactions")
     cold = set(data["cold"])
     assert all(item not in cold for items in sequences.values() for item in items)
-    validation = [row for row in data["valid"] if row[1] not in cold]
+    limit, interval = settings["max_valid_users"], settings["valid_every"]
+    if interval < 1 or (limit is not None and limit < 1):
+        raise ValueError("valid_every and max_valid_users must be positive")
+    validation = validation_sample(data["valid"], cold, limit, cfg["seed"])
     if not validation:
         raise ValueError("No warm validation targets for checkpoint selection")
     trie = Trie(catalog, sorted(data["fit"] + data["item_val"]))
@@ -53,16 +65,24 @@ def execute(cfg, out, device):
             loss.backward()
             optimizer.step()
             total += loss.item() * len(batch)
-        validation_ranks = ranks(model, catalog, trie, validation, sequences, cfg, device)
-        ndcg = metrics(validation_ranks, [10])["NDCG@10"]
-        log = {"epoch": epoch + 1, "train_loss": total / len(entries),
-               "valid_ndcg@10": ndcg, "warm_valid_targets": len(validation)}
+        epoch_number = epoch + 1
+        ndcg = None
+        should_validate = epoch_number in (1, settings["epochs"]) or epoch_number % interval == 0
+        if should_validate:
+            validation_ranks = ranks(model, catalog, trie, validation, sequences, cfg, device)
+            ndcg = metrics(validation_ranks, [10])["NDCG@10"]
+        log = {"epoch": epoch_number, "train_loss": total / len(entries),
+               "valid_ndcg@10": ndcg, "warm_valid_targets": len(validation) if should_validate else 0}
         logs.append(log)
         print(log, flush=True)
-        if best is None or ndcg > best["valid_ndcg@10"]:
+        if ndcg is not None and (best is None or ndcg > best["valid_ndcg@10"]):
             best = log
             torch.save(model.state_dict(), out / "recommender.pt")
     write(out / "recommender_log.json", {
         "epochs": logs, "best": best, "train_examples": len(entries),
         "source": "warm train only", "cold_training_events": 0,
+        "validation": {
+            "eligible_warm_users": sum(row[1] not in cold for row in data["valid"]),
+            "sampled_warm_users": len(validation), "seed": cfg["seed"], "interval": interval,
+        },
     })
