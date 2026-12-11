@@ -1,0 +1,63 @@
+dataset: Industrial_and_Scientific
+run: rch
+seed: 42
+threads: 4
+results_dir: results
+data:
+  # A directory of preprocessed train/valid/test JSONL, or a single raw JSONL[.gz].
+  interactions: shared_data/{dataset}/5core_v2
+  embeddings: shared_data/{dataset}/5core_v2/clip_vit_b32_aligned.npz
+  max_users: null
+  cold_fraction: 0.1
+  user_fractions: [0.6, 0.2, 0.2]
+  fit_fraction: 0.8
+teacher:
+  depth: 3
+  rank: 64
+  min_clusters: 2
+  max_clusters: 8
+  min_size: 20
+  lambdas: [0.0, 0.1, 0.3, 1.0]
+  folds: 5
+  iterations: 10
+  permutations: 200
+  alpha: 0.05
+  logistic_c: 1.0
+  logistic_iterations: 300
+  kmeans_n_init: 10
+tokenizer:
+  branch_dim: 128
+  hidden: 256
+  levels: 4
+  codewords: 256
+  epochs: 30
+  batch_size: 512
+  lr: 0.001
+  commitment: 0.25
+  temperature: 0.1
+  entropy_temperature: 1.0
+  entropy_weight: 0.01
+  tree_weights: [0.1, 0.5, 0.5]
+  warmup_fraction: 0.2
+  min_anchors: 8
+  norm_epsilon: 1.0e-8
+  init_samples: 8192
+  kmeans_n_init: 10
+  use_tree_loss: true
+  global_negative: false
+  prefix_condition: true
+  text_only: false
+recommender:
+  layers: 4
+  model_dim: 128
+  ff_dim: 512
+  heads: 4
+  dropout: 0.1
+  history: 20
+  epochs: 15
+  batch_size: 128
+  eval_batch_size: 32
+  lr: 0.001
+  beam: 20
+evaluation:
+  cutoffs: [5, 10, 20]

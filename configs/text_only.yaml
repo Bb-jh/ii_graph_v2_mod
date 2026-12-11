@@ -1,0 +1,4 @@
+extends: industrial.yaml
+run: text_only
+tokenizer:
+  text_only: true

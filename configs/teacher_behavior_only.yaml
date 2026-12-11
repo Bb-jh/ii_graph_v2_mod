@@ -1,0 +1,5 @@
+extends: industrial.yaml
+run: teacher_behavior_only
+teacher:
+  lambdas:
+  - 0.0

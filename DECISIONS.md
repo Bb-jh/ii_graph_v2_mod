@@ -1,0 +1,34 @@
+# 구현 결정 및 변경 내역
+
+## 원래 설계 / 적용 구현 / 이유
+
+| 원래 설계 | 적용 구현 | 이유 |
+|---|---|---|
+| Industrial Amazon 2023와 기존 전처리·CLIP 재사용 | Industrial 기본값과 smoke는 저장소의 5-core v2 JSONL 및 aligned CLIP NPZ를 사용한다. 세 JSONL을 합친 뒤 최종 시간 분할을 적용한다. 원본 JSONL 및 full CLIP도 경로 설정으로 연결할 수 있다. | 배포된 실제 상호작용 및 임베딩을 바로 재사용하면서 최종 cold·fit·U split을 독립적으로 만든다. 이 경우 cold 기준 시각은 5-core 입력 전체의 시각 범위다. |
+| RCH의 기존 P1/P2 Q_B | 기존 weighted Newman modularity 수식을 `teacher/modularity.py`로 옮겼다. 같은 co-purchase weight (count / sqrt(deg_i deg_j))를 각 parent의 U1/U2 train에 적용한다. | 기존 계산을 유지하면서 discrete-MI 실험 모듈과 의존성을 제거한다. |
+| 최소 λ 선택 및 depth별 Holm | 같은 depth에서 평가한 모든 parent × λ의 permutation p값을 함께 Holm 보정한다. 이후 보정 p값과 R을 모두 통과한 최소 λ를 선택한다. | λ 후보를 여러 번 검정하므로 depth별 보정 범위에 후보 전체를 포함한다. |
+| 최대 10회 argmax 재배정 | 동일 라벨, 최소 child 크기 미달, 또는 새 OOF 점수로 계산한 (J_λ) 비증가에서 반복을 종료하고 직전 라벨을 유지한다. U1 관측이 없는 val 아이템은 R 표본에서 제외한다. | 재배정이 목적함수를 항상 증가시키지는 않는다. 관측 없는 val 아이템은 행동만으로 centroid 라벨을 정할 근거가 없다. |
+| 기존 quantizer 재사용 | 이전 residual 양자화 및 순차 K-means 초기화 구조를 따르고, 새 MLP branch·Euclidean codebook/commitment·STE·pre-quantization residual loss를 구현했다. | 기존 `ResidualVQ`는 cosine 정규화·post-quantization hard code 예측과 결합되어 있다. |
+| Parent 단위 배치 | Tree warmup 이후 epoch마다 parent depth를 순환하며 해당 parent의 아이템을 같은 배치에 우선 배치한다. 대상 depth가 짧은 fit 아이템 또는 item-val은 loss mask로 판별하고 reconstruction에 참여한다. | 깊이별 sibling을 함께 뽑으면서 전체 warm 아이템 reconstruction을 유지한다. |
+| T5/TIGER 재사용 또는 HuggingFace T5 | 저장소에 생성 추천 T5가 없어 HuggingFace T5를 초기화하고 5-token SID와 EOS을 출력하도록 학습한다. Beam search는 trie가 허용하는 경로만 확장한다. Smoke는 1층·hidden 32를 쓴다. | 토큰 모델과 기존 코드를 분리하고 CPU smoke 비용을 줄인다. Industrial 기본값은 4층·hidden 128이다. |
+| Validation NDCG@10 및 warm/cold test | 체크포인트는 warm valid 목표와 warm 후보만 사용한다. 테스트는 정적 warm+cold 전체 후보 집합에서 두 정답 그룹에 같은 방식으로 점수를 낸다. 두 평가 모두 warm train history를 사용한다. | Valid 단계에서 cold interaction을 사용하지 않고, test에서 본 warm과 cold 아이템을 한 catalog에서 경쟁시킨다. |
+| Ablation | `global_negative`는 다른 parent의 아이템을 negative 후보로 추가하고 prefix 조건은 유지한다. `text_only`는 tokenizer의 vision 경로와 vision reconstruction을 제거하며 teacher는 동일하게 유지한다. | Ablation이 바꾸는 개별 요소를 고정한다. |
+| 재실행 | 각 단계는 프로젝트 결과 디렉터리의 파일과 완료 표식을 확인하고 동일 설정이면 건너뛴다. 동일 run을 잠금으로 직렬화하고 상위 단계를 다시 만들면 하위 완료 표식을 지운다. | 중단된 실행과 산출물 재사용을 지원한다. |
+
+## 변경 파일
+
+- 실행 코드를 추가한 경로는 `data/`, `teacher/`, `tokenizer/`, `sid/`, `recommender/`, `scripts/`.
+- 설정 및 검증을 추가한 경로는 `configs/`, `tests/test_pipeline.py`, `tests/check_smoke.py`.
+- 변경한 저장소 파일은 `.gitignore`, `requirements.txt`, `README.md`, `DECISIONS.md`.
+- 기존 전처리, CLIP 생성 및 NPZ 로더는 루트 및 `embeddings/`에서 재사용한다.
+
+## legacy 이동
+
+- 이동한 디렉터리는 `analysis/`, `experiments/`, `graph/`, `hierarchy/`, 기존 `tests/`.
+- 이동한 루트 파일은 `audit_industrial_split.py`, `audit_musical_split.py`, `build_shared_graph_v2.py`,
+  `evidence.py`, `main.py`, `prepare_strict_cold_split.py`, `run_adaptive_diagnostics.py`,
+  `run_graph_hierarchy.py`, `run_macrec_adaptive_diagnostics.py`, `run_relation_diagnostics.py`,
+  `run_toys_behavior.py`, `run_toys_multimodal.py`, `toy_demo.py`,
+  `requirements-diagnostics.txt`, `requirements-hierarchy.txt`.
+- 기존 실험 내부의 실행 경로는 보관 당시 형태다. 과거 실험을 재현해야 하면
+  이동 전 커밋에서 실행한다.

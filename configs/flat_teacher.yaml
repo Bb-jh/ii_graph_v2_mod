@@ -1,0 +1,4 @@
+extends: industrial.yaml
+run: flat_teacher
+teacher:
+  depth: 1

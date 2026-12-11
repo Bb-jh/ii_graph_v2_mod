@@ -1,0 +1,108 @@
+"""Train the tokenizer on warm content with optional fit-item path guidance."""
+from collections import defaultdict
+import math
+
+import numpy as np
+from sklearn.cluster import KMeans
+import torch
+
+from scripts._stage import read, write
+from tokenizer.model import Tokenizer, alignment
+
+
+def content_tensors(out, device):
+    with np.load(out / "content.npz") as content:
+        return tuple(torch.as_tensor(content[key], device=device) for key in ("text", "image"))
+
+
+def batches(item_indices, paths, parent_depth, size, rng):
+    groups = defaultdict(list)
+    for i in rng.permutation(item_indices):
+        # Group sibling items by parent and vary sibling order within a parent.
+        groups[tuple(paths[i, :parent_depth])].append(i)
+    order = list(groups)
+    ordered = []
+    for position in rng.permutation(len(order)):
+        ordered.extend(groups[order[position]])
+    return (ordered[i:i + size] for i in range(0, len(ordered), size))
+
+
+@torch.no_grad()
+def initialize(model, text, image, warm, rng, seed, cfg):
+    sample = rng.choice(warm, min(len(warm), cfg["init_samples"]), replace=False)
+    residual = model.encode(text[sample], image[sample]).cpu().numpy()
+    for book in model.codebooks:
+        k = min(len(sample), len(book))
+        kmeans = KMeans(n_clusters=k, n_init=cfg["kmeans_n_init"], random_state=seed)
+        labels = kmeans.fit_predict(residual)
+        centers = kmeans.cluster_centers_
+        book.copy_(torch.as_tensor(centers[np.arange(len(book)) % k], device=book.device))
+        residual -= centers[labels]
+
+
+def code_stats(codes, k):
+    frequencies = np.stack([np.bincount(column, minlength=k) for column in codes.T])
+    probabilities = frequencies / len(codes)
+    perplexity = [float(np.exp(-(p[p > 0] * np.log(p[p > 0])).sum())) for p in probabilities]
+    return {
+        "perplexity": perplexity,
+        "collision_rate": 1 - len(np.unique(codes, axis=0)) / len(codes),
+    }
+
+
+def execute(cfg, out, device):
+    torch.manual_seed(cfg["seed"])
+    torch.set_num_threads(cfg["threads"])
+    rng = np.random.default_rng(cfg["seed"])
+    settings = cfg["tokenizer"]
+    data = read(out / "events.json")
+    teacher = read(out / "item_paths.json")
+    assert set(teacher) == {data["items"][i] for i in data["fit"]}
+    warm = sorted(data["fit"] + data["item_val"])
+    assert warm and set(warm).isdisjoint(data["cold"])
+    text, image = content_tensors(out, device)
+    paths = np.full((len(text), len(settings["tree_weights"])), -1, dtype=np.int64)
+    for i in data["fit"]:
+        path = teacher[data["items"][i]]["path"]
+        paths[i, :len(path)] = path
+    target_paths = torch.as_tensor(paths, device=device)
+    model = Tokenizer(text.shape[1], image.shape[1], settings).to(device)
+    initialize(model, text, image, warm, rng, cfg["seed"], settings)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=settings["lr"])
+    warmup = math.ceil(settings["epochs"] * settings["warmup_fraction"])
+    logs = []
+    for epoch in range(settings["epochs"]):
+        totals = defaultdict(float)
+        anchors = torch.zeros(len(settings["tree_weights"]), device=device)
+        epoch_codes = []
+        active = settings["use_tree_loss"] and epoch >= warmup
+        parent_depth = (epoch - warmup) % cfg["teacher"]["depth"] if active else 0
+        for rows in batches(warm, paths, parent_depth, settings["batch_size"], rng):
+            optimizer.zero_grad(set_to_none=True)
+            rq, recon, entropy, residuals, codes = model(text[rows], image[rows])
+            tree = rq.new_zeros(())
+            if active:
+                tree, counts = alignment(residuals, codes, target_paths[rows], settings)
+                anchors += counts
+            loss = rq + tree + settings["entropy_weight"] * entropy
+            if not torch.isfinite(loss) or not torch.isfinite(tree):
+                raise FloatingPointError(f"Tokenizer loss is non-finite in epoch {epoch + 1}")
+            loss.backward()
+            optimizer.step()
+            epoch_codes.append(codes.detach().cpu().numpy())
+            for name, value in (("loss", loss), ("recon_error", recon), ("tree_loss", tree)):
+                totals[name] += value.item() * len(rows)
+        report = {
+            "epoch": epoch + 1, "tree_loss_active": active,
+            "valid_anchor_ratios": (anchors / len(warm)).cpu().tolist(),
+            **{name: value / len(warm) for name, value in totals.items()},
+            **code_stats(np.concatenate(epoch_codes), settings["codewords"]),
+        }
+        logs.append(report)
+        print(report, flush=True)
+    torch.save(model.state_dict(), out / "tokenizer.pt")
+    write(out / "tokenizer_log.json", {
+        "epochs": logs, "model_inputs": ["text"] if model.text_only else ["text", "image"],
+        "warm_reconstruction_items": len(warm), "cold_reconstruction_items": 0,
+        "fit_guidance_items": len(teacher), "interaction_rows_used": 0,
+    })
