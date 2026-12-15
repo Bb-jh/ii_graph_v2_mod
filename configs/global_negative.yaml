@@ -1,4 +1,4 @@
 extends: industrial.yaml
-run: global_negative_v2
+run: global_negative_v3
 tokenizer:
   global_negative: true

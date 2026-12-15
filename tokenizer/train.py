@@ -19,16 +19,34 @@ def content_tensors(out, device):
         )
 
 
-def batches(item_indices, paths, parent_depth, size, rng):
+def batches(item_indices, paths, parent_depth, size, rng, prefix_codes=None):
+    """Group items by teacher parent and, when given, by the current hard prefix.
+
+    Level l of the tree loss only compares items that share the depth-(l-1) parent AND the
+    hard prefix c_<l, so grouping by both keeps those candidates in the same batch.
+    """
     groups = defaultdict(list)
     for i in rng.permutation(item_indices):
-        # Group sibling items by parent and vary sibling order within a parent.
-        groups[tuple(paths[i, :parent_depth])].append(i)
+        key = tuple(paths[i, :parent_depth])
+        if prefix_codes is not None and parent_depth > 0:
+            key = key + tuple(prefix_codes[i, :parent_depth])
+        groups[key].append(i)
     order = list(groups)
-    ordered = []
+    batch = []
     for position in rng.permutation(len(order)):
-        ordered.extend(groups[order[position]])
-    return (ordered[i:i + size] for i in range(0, len(ordered), size))
+        group = groups[order[position]]
+        # Keep a group whole when it fits; split only groups larger than a batch.
+        if batch and len(batch) + len(group) > size:
+            yield batch
+            batch = []
+        for start in range(0, len(group), size):
+            chunk = group[start:start + size]
+            if len(chunk) == size:
+                yield chunk
+            else:
+                batch.extend(chunk)
+    if batch:
+        yield batch
 
 
 @torch.no_grad()
@@ -102,14 +120,18 @@ def execute(cfg, out, device):
     initialize(model, text, image, warm, rng, cfg["seed"], settings)
     optimizer = torch.optim.AdamW(model.parameters(), lr=settings["lr"])
     warmup = math.ceil(settings["epochs"] * settings["warmup_fraction"])
+    tree_depth = max([len(teacher[data["items"][i]]["path"]) for i in data["fit"]] + [1])
+    tree_depth = min(tree_depth, len(settings["tree_weights"]))
+    current_codes = np.full((len(text), settings["levels"]), -1, dtype=np.int64)
     logs = []
     for epoch in range(settings["epochs"]):
         totals = defaultdict(float)
         anchors = torch.zeros(len(settings["tree_weights"]), device=device)
         epoch_codes = []
         active = settings["use_tree_loss"] and epoch >= warmup
-        parent_depth = (epoch - warmup) % cfg["teacher"]["depth"] if active else 0
-        for rows in batches(warm, paths, parent_depth, settings["batch_size"], rng):
+        parent_depth = (epoch - warmup) % tree_depth if active else 0
+        prefix = current_codes if settings["prefix_condition"] else None
+        for rows in batches(warm, paths, parent_depth, settings["batch_size"], rng, prefix):
             optimizer.zero_grad(set_to_none=True)
             rq, recon, entropy, residuals, codes = model(text[rows], image[rows])
             tree = rq.new_zeros(())
@@ -127,8 +149,9 @@ def execute(cfg, out, device):
         final_codes, reset_counts = reset_dead_codes(
             model, text, image, warm, optimizer, rng, settings["batch_size"],
         )
+        current_codes[warm] = final_codes
         report = {
-            "epoch": epoch + 1, "tree_loss_active": active,
+            "epoch": epoch + 1, "tree_loss_active": active, "grouped_parent_depth": parent_depth,
             "valid_anchor_ratios": (anchors / len(warm)).cpu().tolist(),
             **{name: value / len(warm) for name, value in totals.items()},
             "during_training": code_stats(np.concatenate(epoch_codes), settings["codewords"]),

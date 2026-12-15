@@ -24,6 +24,17 @@
 | Depth별 Holm, permutation 200회 | Permutation 10,000회, Holm family는 유지한다. | 최대 depth 3에서 parent×λ 후보가 최대 `8²×4 = 256`개다. 최소 p값 `1/10001`은 가장 엄격한 기준 `0.05/256`보다 작다. |
 | 전체 warm valid의 epoch별 평가 | 최대 3,000명을 한 번 seed로 샘플링하고 첫·마지막 및 매 2 epoch 평가에 같은 표본을 사용한다. | 평가 비용을 제한하면서 체크포인트의 NDCG@10을 같은 사용자 표본에서 비교한다. 최종 test는 전수 평가한다. |
 
+## Teacher 품질 보완 (v3)
+
+| 문제 (v2) | 적용 구현 | 이유 |
+|---|---|---|
+| Raw 이진 U–I SVD + eigengap → root가 거의 항상 k=2, 인기도 축으로 분할 | 차수 정규화 U–I SVD(spectral co-clustering)와 NJW 행 정규화. 정규화 spectrum에서 eigengap. Root는 k 4–8, 하위는 2–8 범위. | 사전실험(P1)에서 통과한 split은 정규화 co-purchase spectral 분할이었고 root k=4였다. 실제 Industrial 상호작용에서 root U2 Q_B가 0.24(k=2) → 0.29(k=5)로 올랐다. |
+| Content classifier가 표준화 없이 C=1 | Content를 L2 정규화 후 warm 아이템으로 fit한 PCA 128차원으로 줄이고, StandardScaler + logistic regression. C는 parent마다 {0.01, 0.1, 1}에서 inner split으로 선택. 확률은 1e-6 smoothing, prior는 Laplace smoothing. | 정규화된 CLIP은 값이 작아 C=1에서 과도하게 규제되어 R이 낮아진다. smoothing 없이 R이 −216처럼 발산하는 경우를 확인했다. |
+| R > 0, p_holm만으로 채택 → Q_B 0.027짜리 약한 split도 채택 | Q_B ≥ 0.02, R ≥ 0.02, R bootstrap 95% 하한 > 0을 함께 요구. | 효과 크기 없는 split이 tree를 깊게만 만들고 guidance 품질을 낮춘다. 사전실험 depth 3의 R(≈0.035)이 기준을 통과할 수 있는 수준이다. |
+| U1 행동이 없는 fit 아이템이 K-means에서 임의 군집 | 해당 아이템은 behavior 군집 학습에서 빼고 content classifier 예측 라벨을 부여. | 행동 근거 없는 아이템이 split 품질을 흐리지 않게 한다. |
+| Permutation 10,000회 전수 계산 | p가 α를 넘는 것이 확정되면 조기 종료. | 통과할 수 없는 후보의 계산을 줄인다. 통과 후보는 10,000회 전수 계산. |
+| Tokenizer batch가 parent로만 묶여 level 2–3 anchor가 거의 없음 | 직전 epoch의 hard code로 (parent path, prefix c_<l)를 묶어 batch를 구성하고, 그룹을 쪼개지 않게 packing. Tree loss의 parent depth 순환은 실제 tree 깊이까지만. | Level l 비교 대상은 같은 parent이면서 같은 prefix인 아이템뿐이므로, 같은 batch에 모여야 anchor가 생긴다. |
+
 ## 변경 파일
 
 - 실행 코드를 추가한 경로는 `data/`, `teacher/`, `tokenizer/`, `sid/`, `recommender/`, `scripts/`.

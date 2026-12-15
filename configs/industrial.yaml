@@ -1,5 +1,5 @@
 dataset: Industrial_and_Scientific
-run: rch_v2
+run: rch_v3
 seed: 42
 threads: 4
 results_dir: results
@@ -15,6 +15,7 @@ teacher:
   depth: 3
   rank: 64
   min_clusters: 2
+  root_min_clusters: 4
   max_clusters: 8
   min_size: 20
   lambdas: [0.0, 0.1, 0.3, 1.0]
@@ -22,7 +23,12 @@ teacher:
   iterations: 10
   permutations: 10000
   alpha: 0.05
-  logistic_c: 1.0
+  c_grid: [0.01, 0.1, 1.0]
+  content_pca: 128
+  val_min_support: 2
+  bootstrap: 200
+  min_q: 0.02
+  min_r: 0.02
   logistic_iterations: 300
   kmeans_n_init: 10
 tokenizer:

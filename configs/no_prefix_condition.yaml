@@ -1,4 +1,4 @@
 extends: industrial.yaml
-run: no_prefix_condition_v2
+run: no_prefix_condition_v3
 tokenizer:
   prefix_condition: false

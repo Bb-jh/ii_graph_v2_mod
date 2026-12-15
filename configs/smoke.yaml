@@ -1,5 +1,5 @@
 extends: industrial.yaml
-run: smoke_v2
+run: smoke_v3
 data:
   max_users: 2000
 teacher:
