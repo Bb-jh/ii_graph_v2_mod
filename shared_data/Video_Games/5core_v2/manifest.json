@@ -1,0 +1,31 @@
+{
+  "variant": "5core",
+  "statistics": {
+    "interactions": 814586,
+    "users": 94762,
+    "items": 25612
+  },
+  "output_counts": {
+    "full": 814586,
+    "train": 625062,
+    "valid": 94762,
+    "test": 94762,
+    "eligible_users": 94762,
+    "train_only_short_users": 0
+  },
+  "deduplication": {
+    "policy": "one event per (user,item); earliest timestamp, tie original file order",
+    "events_removed_prior_to_core": 69115
+  },
+  "five_core": {
+    "policy": "iterative degree >= 5 on deduplicated interactions, before split",
+    "iterations": 7
+  },
+  "split_policy": "chronological leave-last-two-out for users with >=3 events; short users train-only",
+  "cold_start_audit": {
+    "valid_test_events_item_absent_from_train": 508,
+    "distinct_valid_test_items_absent_from_train": 85,
+    "policy": "not removed; decide evaluation protocol before final baseline runs"
+  },
+  "graph_policy": "build behavior graph using train.jsonl only; never validation/test interactions"
+}

@@ -1,0 +1,30 @@
+{
+  "version": "video_games_5core_v2",
+  "status": "frozen_candidate",
+  "dataset_statistics": {
+    "interactions": 814586,
+    "users": 94762,
+    "items": 25612
+  },
+  "split_counts": {
+    "full": 814586,
+    "train": 625062,
+    "valid": 94762,
+    "test": 94762,
+    "eligible_users": 94762,
+    "train_only_short_users": 0
+  },
+  "cold_start_audit": {
+    "valid_test_events_item_absent_from_train": 508,
+    "distinct_valid_test_items_absent_from_train": 85,
+    "policy": "not removed; decide evaluation protocol before final baseline runs"
+  },
+  "file_sha256": {
+    "full.jsonl": "294184864da0f91ee22de07dd5e6f611d3d48e6f04fd361f4ebd430e65c341c5",
+    "train.jsonl": "90f3ff14d103a56c7c1770a448815686497c3c9d9ca1a4bc8cb12f3fc5cfcda0",
+    "valid.jsonl": "dde2c95629ffc89bb152944c5e909b16a935efc63a201e0300d7ebe380a3a3a4",
+    "test.jsonl": "2772933ebb6c189bcd4519dcbc0601175767cccb0ef129d650d34121fa151477",
+    "item_mapping.tsv": "8b12ef795824e927db53b3f03597796e529a8f66c61d73f1bbdd8b4058c6001e",
+    "manifest.json": "37c537b1de9ad0ed595e9a026dd9d246eb56778979e9c2aa2fe7d5dceb086144"
+  }
+}
