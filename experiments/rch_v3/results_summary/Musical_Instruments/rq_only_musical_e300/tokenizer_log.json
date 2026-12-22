@@ -1,0 +1,1062 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.21644433132096633,
+      "recon_error": 0.004918426331041917,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          101.1857573344019,
+          16.07411957142021,
+          12.436421663489563,
+          6.745137128365037
+        ],
+        "collision_rate": 0.4458243735463203
+      },
+      "dead_codes_reset": [
+        212,
+        9,
+        22,
+        11
+      ],
+      "perplexity": [
+        140.81038957670776,
+        122.0152244350238,
+        55.073372400935924,
+        4.17980351270533
+      ],
+      "collision_rate": 0.14135252556282085
+    },
+    {
+      "epoch": 2,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2192021995637679,
+      "recon_error": 0.0023878244075806613,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          26.89465832448432,
+          28.527539032052317,
+          37.59724243055814,
+          8.350169281424344
+        ],
+        "collision_rate": 0.45999912230657836
+      },
+      "dead_codes_reset": [
+        232,
+        14,
+        33,
+        41
+      ],
+      "perplexity": [
+        149.47763806129294,
+        104.8389401314411,
+        53.82632453671764,
+        8.804723198229484
+      ],
+      "collision_rate": 0.11984903673146974
+    },
+    {
+      "epoch": 3,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.21980022676866176,
+      "recon_error": 0.0018470480032120504,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          60.5095231214557,
+          76.18663466066678,
+          56.09124199098559,
+          10.745378644957245
+        ],
+        "collision_rate": 0.13547197963751256
+      },
+      "dead_codes_reset": [
+        108,
+        12,
+        31,
+        53
+      ],
+      "perplexity": [
+        63.18885644912133,
+        96.10258727362026,
+        54.0234746458011,
+        12.074113176201033
+      ],
+      "collision_rate": 0.13161012858208632
+    },
+    {
+      "epoch": 4,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2198896792959601,
+      "recon_error": 0.0017761876646709837,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          86.92198416070337,
+          88.52829845695452,
+          59.44430930432789,
+          13.180402592570129
+        ],
+        "collision_rate": 0.07052266643261507
+      },
+      "dead_codes_reset": [
+        49,
+        33,
+        16,
+        13
+      ],
+      "perplexity": [
+        99.97023992846258,
+        83.70160425485466,
+        64.87578203218618,
+        13.682691328192034
+      ],
+      "collision_rate": 0.0679773555097205
+    },
+    {
+      "epoch": 5,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.21992892285204604,
+      "recon_error": 0.0017186571942338989,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          102.81914632529698,
+          84.51535237501064,
+          68.5980600000771,
+          14.744689041062832
+        ],
+        "collision_rate": 0.05362706806512485
+      },
+      "dead_codes_reset": [
+        49,
+        22,
+        11,
+        14
+      ],
+      "perplexity": [
+        117.12325696214603,
+        94.70187444765087,
+        72.95907800621623,
+        15.476050565215203
+      ],
+      "collision_rate": 0.05037960240487993
+    },
+    {
+      "epoch": 6,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.21999374097675398,
+      "recon_error": 0.001627175236696199,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          123.5390233962075,
+          101.23671639992678,
+          76.53717612390999,
+          16.459800310238386
+        ],
+        "collision_rate": 0.03668758502655023
+      },
+      "dead_codes_reset": [
+        24,
+        24,
+        13,
+        7
+      ],
+      "perplexity": [
+        135.990355460323,
+        114.24633151859685,
+        80.74070897756313,
+        18.45692218151548
+      ],
+      "collision_rate": 0.03335235002413661
+    },
+    {
+      "epoch": 7,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22007295109703368,
+      "recon_error": 0.001539320977297714,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          141.6399969983154,
+          125.390745374961,
+          84.84651946373133,
+          21.894305962441138
+        ],
+        "collision_rate": 0.02470706982051174
+      },
+      "dead_codes_reset": [
+        7,
+        6,
+        8,
+        12
+      ],
+      "perplexity": [
+        146.83836981095155,
+        137.72095922880607,
+        88.27468335813211,
+        25.654535745258315
+      ],
+      "collision_rate": 0.023083336990389225
+    },
+    {
+      "epoch": 8,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22012590455452807,
+      "recon_error": 0.0014859561257479345,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          151.5463758673721,
+          148.54790820832906,
+          90.89222914420579,
+          28.755053734103942
+        ],
+        "collision_rate": 0.019748101987975608
+      },
+      "dead_codes_reset": [
+        5,
+        7,
+        3,
+        4
+      ],
+      "perplexity": [
+        157.3806844600985,
+        158.90712549210767,
+        94.91462021251573,
+        31.222147734229612
+      ],
+      "collision_rate": 0.01913371659279417
+    },
+    {
+      "epoch": 9,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22015363997462425,
+      "recon_error": 0.0014518050139786015,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          161.2900044438805,
+          167.9155058952375,
+          99.94825609390456,
+          34.31553151806969
+        ],
+        "collision_rate": 0.015096326853030195
+      },
+      "dead_codes_reset": [
+        1,
+        5,
+        2,
+        3
+      ],
+      "perplexity": [
+        164.8387024340545,
+        175.56301907229098,
+        104.9510838191231,
+        37.59522486228578
+      ],
+      "collision_rate": 0.016983367709659025
+    },
+    {
+      "epoch": 10,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22017120750527858,
+      "recon_error": 0.0014228166052800235,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          167.8430300935286,
+          181.64429151853852,
+          110.8436012974403,
+          42.777112901587074
+        ],
+        "collision_rate": 0.013999210075920532
+      },
+      "dead_codes_reset": [
+        2,
+        5,
+        7,
+        7
+      ],
+      "perplexity": [
+        170.12203508393932,
+        187.3249215934053,
+        117.36641719219446,
+        47.39212186083953
+      ],
+      "collision_rate": 0.015842366261464846
+    },
+    {
+      "epoch": 11,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22018573601646504,
+      "recon_error": 0.0013944198455217761,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          171.433672833128,
+          192.4599807016329,
+          123.10842956422893,
+          52.91085348487594
+        ],
+        "collision_rate": 0.012638785272304331
+      },
+      "dead_codes_reset": [
+        2,
+        1,
+        3,
+        5
+      ],
+      "perplexity": [
+        173.35536154995512,
+        197.07554771464723,
+        127.68010756929924,
+        57.49579137198846
+      ],
+      "collision_rate": 0.013823671391582915
+    },
+    {
+      "epoch": 12,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22020017903970218,
+      "recon_error": 0.0013679998334386126,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          175.7920923460105,
+          201.22149888580321,
+          133.4306763343455,
+          62.994576513247225
+        ],
+        "collision_rate": 0.01136612981085705
+      },
+      "dead_codes_reset": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "perplexity": [
+        178.27695485103004,
+        204.29438443288385,
+        137.97996661297663,
+        67.10460654906242
+      ],
+      "collision_rate": 0.012858208627726353
+    },
+    {
+      "epoch": 13,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22021316985463638,
+      "recon_error": 0.0013445339390069872,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          179.61476866619495,
+          207.63182344915538,
+          143.96528852536676,
+          72.29971683102137
+        ],
+        "collision_rate": 0.010576205731337995
+      },
+      "dead_codes_reset": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "perplexity": [
+        182.43491400684314,
+        210.45541240923012,
+        149.1364926504531,
+        77.32187420540929
+      ],
+      "collision_rate": 0.012375477245798017
+    },
+    {
+      "epoch": 14,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22022611640226,
+      "recon_error": 0.0013232181286668586,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          183.61133818972584,
+          212.7495955333939,
+          155.90442884387906,
+          82.54063857969855
+        ],
+        "collision_rate": 0.011717207179532174
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "perplexity": [
+        184.84826754198855,
+        214.05426484804389,
+        161.15505034685765,
+        87.15471969853354
+      ],
+      "collision_rate": 0.011848861192785387
+    },
+    {
+      "epoch": 15,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2202376049431607,
+      "recon_error": 0.0013035572020879097,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          185.7330309308487,
+          216.15206120111392,
+          166.41688121560063,
+          92.7858458850638
+        ],
+        "collision_rate": 0.010883398428928825
+      },
+      "dead_codes_reset": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "perplexity": [
+        187.08743649100902,
+        217.12472945072292,
+        170.67160430612796,
+        97.0788559274513
+      ],
+      "collision_rate": 0.011629437837363366
+    },
+    {
+      "epoch": 16,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22024709565208841,
+      "recon_error": 0.001285307336740538,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          187.98053582122893,
+          220.38586682118006,
+          174.85750047788264,
+          101.99896694311533
+        ],
+        "collision_rate": 0.011761091850616578
+      },
+      "dead_codes_reset": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "perplexity": [
+        189.05124856233016,
+        222.53956630025945,
+        177.31433612808783,
+        106.69038701898963
+      ],
+      "collision_rate": 0.012814323956641949
+    },
+    {
+      "epoch": 17,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22025549398825817,
+      "recon_error": 0.00126824280239102,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          189.9789309438655,
+          224.63564492041806,
+          181.05378822437018,
+          110.78371218941093
+        ],
+        "collision_rate": 0.011804976521700983
+      },
+      "dead_codes_reset": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "perplexity": [
+        190.21805825364444,
+        226.0941551998432,
+        183.683284810724,
+        114.18416702151846
+      ],
+      "collision_rate": 0.012112169219291702
+    },
+    {
+      "epoch": 18,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22026177588609122,
+      "recon_error": 0.0012522749545779903,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          190.9285142297371,
+          228.57202188060336,
+          187.2574856230445,
+          118.11038272304613
+        ],
+        "collision_rate": 0.011410014481941455
+      },
+      "dead_codes_reset": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "perplexity": [
+        191.5934146978472,
+        229.66351823308418,
+        190.28708540418882,
+        120.98088161446246
+      ],
+      "collision_rate": 0.013121516654232668
+    },
+    {
+      "epoch": 19,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22026759399206666,
+      "recon_error": 0.0012372504953863832,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          192.12685368070527,
+          231.03124242780896,
+          194.6255687705928,
+          125.54686839917406
+        ],
+        "collision_rate": 0.011892745863869791
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "perplexity": [
+        192.6720547558318,
+        231.4210949505516,
+        197.47501042290867,
+        128.57175667589982
+      ],
+      "collision_rate": 0.012989862640979455
+    },
+    {
+      "epoch": 20,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22027251704550985,
+      "recon_error": 0.001222850595134036,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          193.13946703503734,
+          232.81219581210394,
+          201.2456961843653,
+          133.68896531998436
+        ],
+        "collision_rate": 0.012902093298810757
+      },
+      "dead_codes_reset": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        194.1713473443902,
+        233.53471513096787,
+        204.139987447128,
+        137.78035578017335
+      ],
+      "collision_rate": 0.014306402773511251
+    },
+    {
+      "epoch": 21,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2202776635293979,
+      "recon_error": 0.0012089035608187954,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          194.89470947574733,
+          233.9912189119035,
+          207.28094607892922,
+          143.284117756961
+        ],
+        "collision_rate": 0.012287707903629208
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        195.8128082873,
+        234.5218138253529,
+        209.87102495816814,
+        148.0441380020743
+      ],
+      "collision_rate": 0.015096326853030195
+    },
+    {
+      "epoch": 22,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2202820442621844,
+      "recon_error": 0.001196073455542804,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          196.41289084311475,
+          235.07950922316445,
+          213.14823549433336,
+          154.97577174496203
+        ],
+        "collision_rate": 0.012156053890376106
+      },
+      "dead_codes_reset": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        197.32764581976352,
+        235.134674959774,
+        214.67149479090978,
+        160.48661000135502
+      ],
+      "collision_rate": 0.013911440733751723
+    },
+    {
+      "epoch": 23,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22028656671000338,
+      "recon_error": 0.0011842316292023922,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          198.0792335039736,
+          235.90619246551495,
+          218.76085215926736,
+          167.1857086223845
+        ],
+        "collision_rate": 0.012156053890376106
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        198.84032301772393,
+        235.86841389015933,
+        219.83331160594557,
+        172.62521287780314
+      ],
+      "collision_rate": 0.0135603633650766
+    },
+    {
+      "epoch": 24,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2202906593299139,
+      "recon_error": 0.001173308558559191,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          199.42700394201714,
+          236.29588189568807,
+          222.26165380595234,
+          176.9765627099767
+        ],
+        "collision_rate": 0.013209285996401476
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        200.12960101785615,
+        236.24704340496504,
+        223.1884846777019,
+        180.5177589265551
+      ],
+      "collision_rate": 0.014394172115679948
+    },
+    {
+      "epoch": 25,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22029447846149622,
+      "recon_error": 0.00116327346347772,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          200.4592477748316,
+          236.95766718605682,
+          225.8529628269467,
+          183.74745071451738
+        ],
+        "collision_rate": 0.013297055338570285
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        200.91019817392043,
+        236.69239000380537,
+        226.69189236977115,
+        186.8205013214291
+      ],
+      "collision_rate": 0.01377978672049851
+    },
+    {
+      "epoch": 26,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22029636616337925,
+      "recon_error": 0.0011540760589965342,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          201.07566985777333,
+          237.51332704365078,
+          229.13863137212232,
+          190.8381640582641
+        ],
+        "collision_rate": 0.013121516654232668
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        201.65031161042344,
+        237.55595488600045,
+        229.6134533791202,
+        193.81365179395564
+      ],
+      "collision_rate": 0.014438056786764353
+    },
+    {
+      "epoch": 27,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2202988555466469,
+      "recon_error": 0.0011453378757624326,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          201.67124947994967,
+          238.09730080931234,
+          231.51114254098266,
+          198.64398797773242
+        ],
+        "collision_rate": 0.013867556062667319
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        202.17858854269045,
+        238.05487263542875,
+        232.19313484684412,
+        202.3573649458227
+      ],
+      "collision_rate": 0.015052442181945791
+    },
+    {
+      "epoch": 28,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2203006068140029,
+      "recon_error": 0.0011371640488627977,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          202.53166218458136,
+          238.53906981054286,
+          234.6671042587071,
+          206.04274904450395
+        ],
+        "collision_rate": 0.014745249484355072
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        202.9118105769916,
+        238.96136677892116,
+        235.57691277385706,
+        207.31183566333354
+      ],
+      "collision_rate": 0.015403519550620914
+    },
+    {
+      "epoch": 29,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.22030183831091255,
+      "recon_error": 0.0011296411408318668,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          203.3777107636224,
+          239.2663793157602,
+          236.81482977108524,
+          211.73989639922345
+        ],
+        "collision_rate": 0.015052442181945791
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        203.72343417818686,
+        239.07851679544427,
+        236.90535858087787,
+        213.49366885983665
+      ],
+      "collision_rate": 0.015052442181945791
+    },
+    {
+      "epoch": 30,
+      "tree_loss_active": false,
+      "grouped_parent_depth": 0,
+      "valid_anchor_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "loss": -0.2203023835075646,
+      "recon_error": 0.0011226948131784465,
+      "tree_loss": 0.0,
+      "during_training": {
+        "perplexity": [
+          204.10512151604044,
+          239.79154442087744,
+          238.09860368139624,
+          217.16347790065112
+        ],
+        "collision_rate": 0.014174748760258038
+      },
+      "dead_codes_reset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perplexity": [
+        204.2162524362669,
+        240.2952878228275,
+        238.36328122366743,
+        218.0360026252319
+      ],
+      "collision_rate": 0.015227980866283408
+    }
+  ],
+  "model_inputs": [
+    "text",
+    "image"
+  ],
+  "warm_reconstruction_items": 22787,
+  "cold_reconstruction_items": 0,
+  "fit_guidance_items": 18229,
+  "interaction_rows_used": 0
+}

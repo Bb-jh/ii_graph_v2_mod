@@ -1,0 +1,15 @@
+{
+  "method": "Pure Tree-as-SID: content router + Tree path + multi-digit dedup; no RQ",
+  "fit_only_teacher_supervision": true,
+  "all_items_content_routed_including_fit": true,
+  "codebook": null,
+  "depth": 3,
+  "sid_length": 5,
+  "num_fit": 18229,
+  "num_catalog": 24587,
+  "C": 0.001,
+  "seed": 42,
+  "dedup_base": 256,
+  "source_run": "<PROJECT_ROOT>/results/Musical_Instruments/rch_musical_e300",
+  "warning": "Dedup digits depend on deterministic ASIN ordering and are NOT content-inferable. This is a diagnostic comparator with non-semantic leaf disambiguation; cold-item T5 performance can be especially limited."
+}

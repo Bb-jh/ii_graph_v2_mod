@@ -1,0 +1,115 @@
+[
+  {
+    "parent": [],
+    "n_fit": 18229,
+    "classes": 4,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.8228646661912338
+  },
+  {
+    "parent": [
+      "0"
+    ],
+    "n_fit": 9460,
+    "classes": 2,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.7596194503171247
+  },
+  {
+    "parent": [
+      "1"
+    ],
+    "n_fit": 4100,
+    "classes": 2,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.7948780487804878
+  },
+  {
+    "parent": [
+      "2"
+    ],
+    "n_fit": 1856,
+    "classes": 2,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.7796336206896551
+  },
+  {
+    "parent": [
+      "3"
+    ],
+    "n_fit": 2813,
+    "classes": 3,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.7806612157838606
+  },
+  {
+    "parent": [
+      "0",
+      "0"
+    ],
+    "n_fit": 4355,
+    "classes": 2,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.7710677382319173
+  },
+  {
+    "parent": [
+      "0",
+      "1"
+    ],
+    "n_fit": 5105,
+    "classes": 3,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.707541625857003
+  },
+  {
+    "parent": [
+      "1",
+      "0"
+    ],
+    "n_fit": 2036,
+    "classes": 2,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.7421414538310412
+  },
+  {
+    "parent": [
+      "1",
+      "1"
+    ],
+    "n_fit": 2064,
+    "classes": 5,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.6206395348837209
+  },
+  {
+    "parent": [
+      "2",
+      "0"
+    ],
+    "n_fit": 551,
+    "classes": 2,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.8493647912885662
+  },
+  {
+    "parent": [
+      "3",
+      "1"
+    ],
+    "n_fit": 1368,
+    "classes": 3,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.8304093567251462
+  },
+  {
+    "parent": [
+      "3",
+      "2"
+    ],
+    "n_fit": 795,
+    "classes": 2,
+    "deterministic": false,
+    "train_accuracy_optimistic": 0.8289308176100629
+  }
+]

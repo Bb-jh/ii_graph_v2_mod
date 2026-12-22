@@ -1,0 +1,4 @@
+extends: industrial.yaml
+run: rq_only_v3
+tokenizer:
+  use_tree_loss: false

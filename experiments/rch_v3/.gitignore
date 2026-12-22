@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.bak
+*.bak2
+*.pt
+*.pth
+*.joblib
+*.npz
+*.zip
+.lock
+.*.done
+shared_data/
+results/
+.env
+.env.*

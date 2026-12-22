@@ -1,0 +1,22 @@
+{
+  "method": "independent CID-style U1 behavioral SVD + recursive KMeans",
+  "not_official_CID_reimplementation": true,
+  "never_uses_RCH_teacher_or_RCH_tokenizer": true,
+  "fit_labels": "U1 train behavior only",
+  "nonfit_labels": "content router trained on fit CID paths",
+  "train_fit_uses_behavior_paths": true,
+  "train_fit_U1_missing_behavior": 218,
+  "branches": [
+    4,
+    4,
+    4
+  ],
+  "svd_dim": 64,
+  "max_leaf": 7012,
+  "sid_length": 5,
+  "dedup_base": 256,
+  "fit_count": 18229,
+  "catalog_count": 24587,
+  "seed": 42,
+  "note": "Last tokens are deterministic item disambiguation, not content-generatable. Cold-start scores should not be treated as a faithful CID cold-start result."
+}

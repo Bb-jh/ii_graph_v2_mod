@@ -1,0 +1,13 @@
+{
+  "perplexity": [
+    138.47780280276223,
+    137.6332633189714,
+    153.40816948765922,
+    138.21487595842126
+  ],
+  "collision_rate": 0.02317393995666972,
+  "items": 25848,
+  "colliding_prefixes": 505,
+  "largest_prefix_group": 9,
+  "duplicate_sids": 0
+}
