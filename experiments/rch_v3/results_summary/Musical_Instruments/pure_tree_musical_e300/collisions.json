@@ -1,0 +1,25 @@
+{
+  "baseline": "pure_tree_content_router",
+  "fit_prefix_collision_item_fraction": 1.0,
+  "fit_prefix_groups": 21,
+  "max_full_prefix_group": 3220,
+  "sid_total_collisions_after_dedup": 0,
+  "sid_length": 5,
+  "tree_depth": 3,
+  "dedup_digits": 2,
+  "dedup_base": 256,
+  "optimistic_fit_routing_agreement": {
+    "1": {
+      "n_fit": 18229,
+      "agreement_optimistic": 0.8228646661912338
+    },
+    "2": {
+      "n_fit": 18229,
+      "agreement_optimistic": 0.647155631137199
+    },
+    "3": {
+      "n_fit": 16274,
+      "agreement_optimistic": 0.4895538896399164
+    }
+  }
+}

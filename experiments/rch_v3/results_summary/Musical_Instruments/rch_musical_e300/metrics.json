@@ -1,0 +1,87 @@
+{
+  "seed": 42,
+  "dataset": "Musical_Instruments",
+  "run": "rch_musical_e300",
+  "warm_test": {
+    "count": 54072,
+    "HR@5": 0.026464713715046606,
+    "Recall@5": 0.026464713715046606,
+    "NDCG@5": 0.017004891768858787,
+    "HR@10": 0.041870099127089805,
+    "Recall@10": 0.041870099127089805,
+    "NDCG@10": 0.021974912213896223,
+    "HR@20": 0.05722000295901761,
+    "Recall@20": 0.05722000295901761,
+    "NDCG@20": 0.025878206334085014
+  },
+  "cold_test": {
+    "count": 3367,
+    "HR@5": 0.0,
+    "Recall@5": 0.0,
+    "NDCG@5": 0.0,
+    "HR@10": 0.0,
+    "Recall@10": 0.0,
+    "NDCG@10": 0.0,
+    "HR@20": 0.0,
+    "Recall@20": 0.0,
+    "NDCG@20": 0.0
+  },
+  "checkpoint_selection": {
+    "epoch": 98,
+    "train_loss": 1.6697555433528057,
+    "valid_ndcg@10": 0.028613885029309637,
+    "warm_valid_targets": 3000
+  },
+  "teacher_summary": {
+    "by_depth": [
+      {
+        "depth": 1,
+        "parents": 1,
+        "tested_splits": 1,
+        "passed": 1,
+        "items_split": 18229,
+        "Q_B": 0.23394382132339814,
+        "R": 0.5159984234926964
+      },
+      {
+        "depth": 2,
+        "parents": 4,
+        "tested_splits": 4,
+        "passed": 4,
+        "items_split": 18229,
+        "Q_B": 0.15557049183433544,
+        "R": 0.25990161036015635
+      },
+      {
+        "depth": 3,
+        "parents": 9,
+        "tested_splits": 9,
+        "passed": 7,
+        "items_split": 16274,
+        "Q_B": 0.1217379696437527,
+        "R": 0.21131405892324717
+      }
+    ],
+    "fit_item_depth_counts": {
+      "2": 1955,
+      "3": 16274
+    },
+    "train_event_counts": {
+      "U1": 230433,
+      "U2": 76894
+    }
+  },
+  "collisions": {
+    "perplexity": [
+      171.46975262010662,
+      118.72530099413206,
+      129.83094795943302,
+      127.15588324716109
+    ],
+    "collision_rate": 0.024321796071094526,
+    "items": 24587,
+    "colliding_prefixes": 508,
+    "largest_prefix_group": 7,
+    "duplicate_sids": 0
+  }
+}

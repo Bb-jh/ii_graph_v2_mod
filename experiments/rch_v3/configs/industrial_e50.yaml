@@ -1,0 +1,4 @@
+extends: industrial.yaml
+run: rch_v3_e50
+recommender:
+  epochs: 50

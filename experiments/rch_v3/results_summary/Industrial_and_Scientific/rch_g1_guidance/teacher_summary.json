@@ -1,0 +1,39 @@
+{
+  "by_depth": [
+    {
+      "depth": 1,
+      "parents": 1,
+      "tested_splits": 1,
+      "passed": 1,
+      "items_split": 17013,
+      "Q_B": 0.301064212303401,
+      "R": 0.3384343302226893
+    },
+    {
+      "depth": 2,
+      "parents": 4,
+      "tested_splits": 4,
+      "passed": 3,
+      "items_split": 13970,
+      "Q_B": 0.08993561059617411,
+      "R": 0.1199291984704552
+    },
+    {
+      "depth": 3,
+      "parents": 12,
+      "tested_splits": 8,
+      "passed": 0,
+      "items_split": 0,
+      "Q_B": null,
+      "R": null
+    }
+  ],
+  "fit_item_depth_counts": {
+    "2": 13970,
+    "1": 3043
+  },
+  "train_event_counts": {
+    "U1": 161686,
+    "U2": 54485
+  }
+}

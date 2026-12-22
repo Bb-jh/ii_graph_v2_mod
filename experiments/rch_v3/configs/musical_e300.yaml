@@ -1,0 +1,3 @@
+extends: industrial_e300.yaml
+dataset: Musical_Instruments
+run: rch_musical_e300

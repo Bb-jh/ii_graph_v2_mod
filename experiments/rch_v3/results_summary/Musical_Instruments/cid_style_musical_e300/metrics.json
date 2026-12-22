@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "dataset": "Musical_Instruments",
+  "run": "cid_style_musical_e300",
+  "warm_test": {
+    "count": 54072,
+    "HR@5": 0.025854416333777185,
+    "Recall@5": 0.025854416333777185,
+    "NDCG@5": 0.01656787980685778,
+    "HR@10": 0.039465897322089064,
+    "Recall@10": 0.039465897322089064,
+    "NDCG@10": 0.02092229493134135,
+    "HR@20": 0.058644030181979584,
+    "Recall@20": 0.058644030181979584,
+    "NDCG@20": 0.025740517888253215
+  },
+  "cold_test": {
+    "count": 3367,
+    "HR@5": 0.0,
+    "Recall@5": 0.0,
+    "NDCG@5": 0.0,
+    "HR@10": 0.0,
+    "Recall@10": 0.0,
+    "NDCG@10": 0.0,
+    "HR@20": 0.0,
+    "Recall@20": 0.0,
+    "NDCG@20": 0.0
+  },
+  "checkpoint_selection": {
+    "epoch": 90,
+    "train_loss": 1.4392082854363089,
+    "valid_ndcg@10": 0.025219609305193978,
+    "warm_valid_targets": 3000
+  },
+  "teacher_summary": null,
+  "collisions": null
+}
