@@ -1,0 +1,12 @@
+{
+  "protocol_version": "recast_e1_direction_candidates_v1",
+  "source": "mlp",
+  "items_total": 25848,
+  "items_eligible": 24757,
+  "embedding_dim": 64,
+  "directions": 32,
+  "explained_variance_ratio_sum": 0.9672169208607939,
+  "input_sha256": "5330270b386c98988c19f1fe800dcb06ce2ba1ae9b4cc268bd09eac9e5a4cd0c",
+  "artifact_sha256": "134a017d4b1f6f0550e18810cdac12a51d529db466b6ebdd46a13078f93e46e2",
+  "warning": "Global candidate PCA only; no U2/U3 used. Directions are NOT validated. Node-local PCA must be refit after parent membership is defined. OOF predictions were built from a transductive U1 teacher."
+}

@@ -1,0 +1,110 @@
+{
+  "protocol_version": "recast_e1_root_quality_pilot_v1",
+  "complete": true,
+  "seed": 42,
+  "thresholds": {
+    "min_child_fraction": 0.05,
+    "min_child_target_events": 100,
+    "min_child_users": 100
+  },
+  "selection_users": 6369,
+  "selection_target_events": 20933,
+  "candidate_k": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "chosen_k": 3,
+  "chosen_is_exploratory": true,
+  "selection_only": true,
+  "candidates": {
+    "2": {
+      "k": 2,
+      "cluster_sizes": "20122,4635",
+      "min_child_fraction": 0.1872197762249061,
+      "target_events": "17907,3026",
+      "target_users": "6032,950",
+      "selection_gain_nats": 0.21383095714565076,
+      "selection_gain_over_u1_popularity_nats": 0.21436413637801333,
+      "u1_popularity_ce_nats": 0.41368248509713007,
+      "selection_maxT_p": 0.001,
+      "bic_proxy_penalty_nats": 0.0002376410963572952,
+      "mdl_proxy_gain_nats": 0.21359331604929346,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "score_pass": 1,
+      "pass_all": 1
+    },
+    "3": {
+      "k": 3,
+      "cluster_sizes": "2443,2639,19675",
+      "min_child_fraction": 0.09867916144928707,
+      "target_events": "1864,1574,17495",
+      "target_users": "588,861,6015",
+      "selection_gain_nats": 0.2282494177409719,
+      "selection_gain_over_u1_popularity_nats": 0.22851635992801383,
+      "u1_popularity_ce_nats": 0.5601548449980442,
+      "selection_maxT_p": 0.001,
+      "bic_proxy_penalty_nats": 0.0004752821927145904,
+      "mdl_proxy_gain_nats": 0.22777413554825732,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "score_pass": 1,
+      "pass_all": 1
+    },
+    "4": {
+      "k": 4,
+      "cluster_sizes": "15522,2322,6910,3",
+      "min_child_fraction": 0.0001211778486892596,
+      "target_events": "13139,1656,6138,0",
+      "target_users": "5092,542,2469,0",
+      "selection_gain_nats": 0.3572695320574537,
+      "selection_gain_over_u1_popularity_nats": 0.35757804948983407,
+      "u1_popularity_ce_nats": 0.8531148886376557,
+      "selection_maxT_p": 0.001,
+      "bic_proxy_penalty_nats": 0.0007129232890718855,
+      "mdl_proxy_gain_nats": 0.3565566087683818,
+      "structure_pass": 0,
+      "support_pass": 0,
+      "score_pass": 1,
+      "pass_all": 0
+    },
+    "5": {
+      "k": 5,
+      "cluster_sizes": "20423,3,4028,299,4",
+      "min_child_fraction": 0.0001211778486892596,
+      "target_events": "16012,0,4793,126,2",
+      "target_users": "5543,0,1968,118,2",
+      "selection_gain_nats": 0.20824510802098983,
+      "selection_gain_over_u1_popularity_nats": 0.2082426825195669,
+      "u1_popularity_ce_nats": 0.5742414134034619,
+      "selection_maxT_p": 0.001,
+      "bic_proxy_penalty_nats": 0.0009505643854291807,
+      "mdl_proxy_gain_nats": 0.20729454363556066,
+      "structure_pass": 0,
+      "support_pass": 0,
+      "score_pass": 1,
+      "pass_all": 0
+    }
+  },
+  "inputs_sha256": {
+    "shared_data/Industrial_and_Scientific/5core_v2/train.jsonl": "26a01932cf38b088072b24472152d37c8334d803f5428ab2ee25e636fdf01f87",
+    "shared_data/Industrial_and_Scientific/5core_v2/item_mapping.tsv": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7",
+    "outputs/recast_validation/e1/user_split.tsv": "0d48f41beea479d3578a56cac3c25e1bfe90e4b7c08389a0a5498576226b6839",
+    "outputs/recast_validation/e1/directions/direction_candidates_e1.npz": "134a017d4b1f6f0550e18810cdac12a51d529db466b6ebdd46a13078f93e46e2",
+    "outputs/recast_validation/e1/u2_validation/direction_u2_validation.tsv": "c0135625017173ac1f07146031b04523e9617173ef41494e5c6ab23bc728ff94",
+    "outputs/recast_validation/e1/behavior/behavior_u1.npz": "30606f36e128b6dac55fc4f6f9ec9504970c7c6581255b7deff219042a08b1a3",
+    "outputs/recast_validation/e1/root/root_split_manifest.json": "350f37ff995a035843acd5e09a09b32d8e8aa753515f8af6ab477b3bd70c9507"
+  },
+  "table_sha256": "62ff6b56be4d67f30e1ccd1f55cb232f78eac039cb8104947cde690d854fc6ae",
+  "artifact_sha256": "b2a0b992c07204726b6afbf16840f75c27cc935bac4b185994a9ae424b8a386b",
+  "limitations": [
+    "U2-selection already screened directions; reused p-values are exploratory.",
+    "U2-evaluation was inspected in earlier E1-04; deliberately NOT accessed here.",
+    "U1 degree-weighted child prior is a popularity-only baseline, not a conditional popularity predictor.",
+    "BIC-inspired penalty accounts only for k-1 prior parameters, not KMeans centers, directions, or tree complexity.",
+    "No full bipartite degree-preserving null, no cold-item validation, no node-local recursion.",
+    "U3 never loaded."
+  ]
+}

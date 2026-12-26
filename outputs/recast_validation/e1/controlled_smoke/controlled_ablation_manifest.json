@@ -1,0 +1,146 @@
+{
+  "protocol_version": "recast_e1_05b_controlled_pilot_v1",
+  "complete": false,
+  "exploratory": true,
+  "seed": 42,
+  "k": 3,
+  "dimension": 28,
+  "min_child_fraction": 0.05,
+  "min_child_items": 1238,
+  "selection_users": 6369,
+  "selection_target_events": 20933,
+  "tau": 2.0,
+  "bootstraps": 30,
+  "n_init": 2,
+  "degree_bin_boundaries_log1p": [
+    1.0986122886681098,
+    1.3862943611198906,
+    1.791759469228055,
+    2.1972245773362196
+  ],
+  "results": [
+    {
+      "model": "behavior_only",
+      "k": 3,
+      "dimension": 28,
+      "cluster_sizes": "20803,1238,2716",
+      "min_child_fraction": 0.050006058892434466,
+      "structure_pass": 1,
+      "gain_nats": 0.15537690105772647,
+      "gain_over_u1_degree_bin_nats": 0.1498117572383081,
+      "prior_ce_nats": 0.4956829987672265,
+      "history_ce_nats": 0.3403060977095001,
+      "degree_bin_ce_nats": 0.4901178549478082,
+      "mean_user_gain_nats": 0.09505701213569338,
+      "mean_user_pop_gain_nats": 0.09391009889499395,
+      "inertia": 665782.7340369372,
+      "lloyd_iterations": 15
+    },
+    {
+      "model": "content_only",
+      "k": 3,
+      "dimension": 28,
+      "cluster_sizes": "3552,8769,12436",
+      "min_child_fraction": 0.14347457284808338,
+      "structure_pass": 1,
+      "gain_nats": 0.013021778130284727,
+      "gain_over_u1_degree_bin_nats": 0.008493161854077117,
+      "prior_ce_nats": 1.0134610728432658,
+      "history_ce_nats": 1.0004392947129812,
+      "degree_bin_ce_nats": 1.0089324565670585,
+      "mean_user_gain_nats": 0.007338688646171896,
+      "mean_user_pop_gain_nats": 0.0025056440274710467,
+      "inertia": 656160.75,
+      "lloyd_iterations": 1
+    },
+    {
+      "model": "content_predictive",
+      "k": 3,
+      "dimension": 28,
+      "cluster_sizes": "19020,4471,1266",
+      "min_child_fraction": 0.051137052146867555,
+      "structure_pass": 1,
+      "gain_nats": 0.21896315496831398,
+      "gain_over_u1_degree_bin_nats": 0.20559924293866252,
+      "prior_ce_nats": 0.5885811681601294,
+      "history_ce_nats": 0.3696180131918154,
+      "degree_bin_ce_nats": 0.575217256130478,
+      "mean_user_gain_nats": 0.1402359755379197,
+      "mean_user_pop_gain_nats": 0.13292821868107427,
+      "inertia": 664011.7693237086,
+      "lloyd_iterations": 27
+    }
+  ],
+  "paired_bootstrap": [
+    {
+      "model_a": "behavior_only",
+      "model_b": "content_only",
+      "metric": "gain",
+      "mean_difference": 0.08771832348952148,
+      "ci95_low": 0.0791507354761077,
+      "ci95_high": 0.09459336380585111
+    },
+    {
+      "model_a": "behavior_only",
+      "model_b": "content_only",
+      "metric": "pop_gain",
+      "mean_difference": 0.0914044548675229,
+      "ci95_low": 0.08300582989605339,
+      "ci95_high": 0.10330048724326996
+    },
+    {
+      "model_a": "behavior_only",
+      "model_b": "content_predictive",
+      "metric": "gain",
+      "mean_difference": -0.045178963402226324,
+      "ci95_low": -0.04923770439319074,
+      "ci95_high": -0.03986943565009945
+    },
+    {
+      "model_a": "behavior_only",
+      "model_b": "content_predictive",
+      "metric": "pop_gain",
+      "mean_difference": -0.039018119786080316,
+      "ci95_low": -0.043611781199155805,
+      "ci95_high": -0.03008666400395777
+    },
+    {
+      "model_a": "content_only",
+      "model_b": "content_predictive",
+      "metric": "gain",
+      "mean_difference": -0.13289728689174782,
+      "ci95_low": -0.14340752979118085,
+      "ci95_high": -0.11979893112155673
+    },
+    {
+      "model_a": "content_only",
+      "model_b": "content_predictive",
+      "metric": "pop_gain",
+      "mean_difference": -0.1304225746536032,
+      "ci95_low": -0.140457864466097,
+      "ci95_high": -0.11742517147782959
+    }
+  ],
+  "inputs_sha256": {
+    "shared_data/Industrial_and_Scientific/5core_v2/train.jsonl": "26a01932cf38b088072b24472152d37c8334d803f5428ab2ee25e636fdf01f87",
+    "shared_data/Industrial_and_Scientific/5core_v2/item_mapping.tsv": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7",
+    "shared_data/Industrial_and_Scientific/5core_v2/clip_vit_b32_aligned.npz": "ba718902d8d8336cc8117033ad685d664164de4207552386011955815cd6f320",
+    "outputs/recast_validation/e1/user_split.tsv": "0d48f41beea479d3578a56cac3c25e1bfe90e4b7c08389a0a5498576226b6839",
+    "outputs/recast_validation/e1/behavior/behavior_u1.npz": "30606f36e128b6dac55fc4f6f9ec9504970c7c6581255b7deff219042a08b1a3",
+    "outputs/recast_validation/e1/content/content_oof_e1.npz": "5330270b386c98988c19f1fe800dcb06ce2ba1ae9b4cc268bd09eac9e5a4cd0c",
+    "outputs/recast_validation/e1/directions/direction_candidates_e1.npz": "134a017d4b1f6f0550e18810cdac12a51d529db466b6ebdd46a13078f93e46e2",
+    "outputs/recast_validation/e1/u2_validation/direction_u2_validation.tsv": "c0135625017173ac1f07146031b04523e9617173ef41494e5c6ab23bc728ff94",
+    "outputs/recast_validation/e1/root_quality/root_quality_manifest.json": "a5317af6d6dc3d9181f6996ffb14838b8981764749c52104c141a980e46686f0"
+  },
+  "table_sha256": "032bc36e1cdf1a4ce9e4c4172891f23510cea2bd8415981ed369576ee75bfe0a",
+  "paired_table_sha256": "623fc190f56ac3bdbe2b94b9e2155effbef281b4c2e86ff28827a016899661b7",
+  "artifact_sha256": "51c1bb074737cb0db4d7505ab32340bbca4754076947351462fa31fdbb1ad6c7",
+  "limitations": [
+    "Only U2-selection is evaluated; U2-evaluation and U3 not loaded.",
+    "Direction/k previously selected using U2-selection: all estimates and bootstrap intervals exploratory.",
+    "Constrained Lloyd uses greedy capacity repair; not a globally optimal constrained K-means solver.",
+    "U1 degree-bin baseline predicts target child from target popularity bin, not user-conditioned popularity.",
+    "Child distributions differ; absolute cross-method gains and paired differences are not causal method effects.",
+    "No full bipartite edge-swap null, formal MDL, or cold-item validation."
+  ]
+}

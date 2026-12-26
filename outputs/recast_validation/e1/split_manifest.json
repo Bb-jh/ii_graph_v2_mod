@@ -1,0 +1,57 @@
+{
+  "dataset": "Industrial_and_Scientific/5core_v2",
+  "events": {
+    "U1": 155100,
+    "U2": 77563,
+    "U3": 78314
+  },
+  "fractions": {
+    "U1": 0.5,
+    "U2": 0.25,
+    "U3": 0.25
+  },
+  "item_overlap": {
+    "U1_U2": 20527,
+    "U1_U3": 20547,
+    "U2_U3": 17862
+  },
+  "items_total": 25848,
+  "items_with_events": {
+    "U1": 24757,
+    "U2": 21333,
+    "U3": 21358
+  },
+  "items_with_u1_and_u2": 20527,
+  "items_with_u1_u2_u3": 17242,
+  "modality": {
+    "both_valid": 25786,
+    "image_dim": 512,
+    "image_valid": 25786,
+    "mapping_matches_npz_order": true,
+    "text_dim": 512,
+    "text_valid": 25848
+  },
+  "notes": [
+    "Only train.jsonl behavior was read.",
+    "U3 is reserved; do not use its event counts for model selection.",
+    "No item fit/selection/measurement partition is defined yet.",
+    "No local absolute path is serialized."
+  ],
+  "outputs": {
+    "item_coverage": "item_coverage.tsv",
+    "user_split": "user_split.tsv"
+  },
+  "protocol_version": "recast_e1_user_split_v1",
+  "seed": 42,
+  "source_sha256": {
+    "clip_vit_b32_aligned.npz": "ba718902d8d8336cc8117033ad685d664164de4207552386011955815cd6f320",
+    "item_mapping.tsv": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7",
+    "train.jsonl": "26a01932cf38b088072b24472152d37c8334d803f5428ab2ee25e636fdf01f87"
+  },
+  "status": "preparation_only_not_tree_validation",
+  "users": {
+    "U1": 25492,
+    "U2": 12746,
+    "U3": 12747
+  }
+}
