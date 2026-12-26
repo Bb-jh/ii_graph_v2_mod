@@ -1,0 +1,123 @@
+{
+  "protocol_version": "recast_e1_content_oof_v1",
+  "seed": 42,
+  "folds_requested": 5,
+  "folds_completed": 5,
+  "complete": true,
+  "items_total": 25848,
+  "items_eligible": 24757,
+  "items_evaluated": 24757,
+  "target": "U1 context, not independent U2 behavioral validation",
+  "oof_note": "OOF excludes target item from predictor training; U1 SVD teacher remains transductive",
+  "device": "cuda",
+  "model": "MLP and Ridge",
+  "hyperparameters": {
+    "hidden": 512,
+    "epochs": 100,
+    "patience": 12,
+    "dropout": 0.1,
+    "ridge_alpha": 100.0,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "aggregate": {
+    "ridge": {
+      "mse": 1.1833679309347644e-05,
+      "prior_mse": 1.2322968359512743e-05,
+      "normalized_gain": 0.03970545374218948
+    },
+    "mlp": {
+      "mse": 1.1421167073422112e-05,
+      "prior_mse": 1.2322968359512743e-05,
+      "normalized_gain": 0.07318052434943434
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_items": 19805,
+      "test_items": 4952,
+      "mlp_best_epoch": 3,
+      "ridge": {
+        "mse": 1.1929443644476123e-05,
+        "prior_mse": 1.2465387953852769e-05,
+        "normalized_gain": 0.042994595223247556
+      },
+      "mlp": {
+        "mse": 1.1431871826061979e-05,
+        "prior_mse": 1.2465387953852769e-05,
+        "normalized_gain": 0.08291086740476084
+      }
+    },
+    {
+      "fold": 1,
+      "train_items": 19805,
+      "test_items": 4952,
+      "mlp_best_epoch": 39,
+      "ridge": {
+        "mse": 1.2677492122747935e-05,
+        "prior_mse": 1.3111291991663165e-05,
+        "normalized_gain": 0.03308597422672477
+      },
+      "mlp": {
+        "mse": 1.2607424650923349e-05,
+        "prior_mse": 1.3111291991663165e-05,
+        "normalized_gain": 0.03843002970723264
+      }
+    },
+    {
+      "fold": 2,
+      "train_items": 19806,
+      "test_items": 4951,
+      "mlp_best_epoch": 2,
+      "ridge": {
+        "mse": 1.0505553291295655e-05,
+        "prior_mse": 1.0966540685330983e-05,
+        "normalized_gain": 0.04203580757712888
+      },
+      "mlp": {
+        "mse": 9.9792487162631e-06,
+        "prior_mse": 1.0966540685330983e-05,
+        "normalized_gain": 0.0900276575263611
+      }
+    },
+    {
+      "fold": 3,
+      "train_items": 19806,
+      "test_items": 4951,
+      "mlp_best_epoch": 3,
+      "ridge": {
+        "mse": 1.0754860340966843e-05,
+        "prior_mse": 1.1208019714104012e-05,
+        "normalized_gain": 0.04043170735744861
+      },
+      "mlp": {
+        "mse": 1.0221262527920771e-05,
+        "prior_mse": 1.1208019714104012e-05,
+        "normalized_gain": 0.08804027931370595
+      }
+    },
+    {
+      "fold": 4,
+      "train_items": 19806,
+      "test_items": 4951,
+      "mlp_best_epoch": 3,
+      "ridge": {
+        "mse": 1.3300858881848399e-05,
+        "prior_mse": 1.3863428648619447e-05,
+        "normalized_gain": 0.04057941083911232
+      },
+      "mlp": {
+        "mse": 1.2865780263382476e-05,
+        "prior_mse": 1.3863428648619447e-05,
+        "normalized_gain": 0.07196260106523644
+      }
+    }
+  ],
+  "inputs_sha256": {
+    "clip": "ba718902d8d8336cc8117033ad685d664164de4207552386011955815cd6f320",
+    "mapping": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7",
+    "behavior": "30606f36e128b6dac55fc4f6f9ec9504970c7c6581255b7deff219042a08b1a3"
+  },
+  "artifact_sha256": "5330270b386c98988c19f1fe800dcb06ce2ba1ae9b4cc268bd09eac9e5a4cd0c"
+}

@@ -1,0 +1,26 @@
+{
+  "protocol_version": "recast_e1_u1_behavior_v1",
+  "seed": 42,
+  "rank_requested": 64,
+  "rank_actual": 64,
+  "users_u1": 25492,
+  "events_u1": 155100,
+  "items": 25848,
+  "items_with_u1": 24757,
+  "items_with_context": 24757,
+  "items_without_context": 1091,
+  "explained_variance_ratio_sum": 0.010194074362516403,
+  "input_sha256": {
+    "user_split.tsv": "0d48f41beea479d3578a56cac3c25e1bfe90e4b7c08389a0a5498576226b6839",
+    "train.jsonl": "26a01932cf38b088072b24472152d37c8334d803f5428ab2ee25e636fdf01f87",
+    "item_mapping.tsv": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7"
+  },
+  "artifact_sha256": "30606f36e128b6dac55fc4f6f9ec9504970c7c6581255b7deff219042a08b1a3",
+  "definition": {
+    "matrix": "D_user^-1/2 A_U1 D_item^-1/2",
+    "item_embedding": "V Sigma from truncated SVD",
+    "context": "mean over U1 users interacting with item i of mean s_j over other items j in user history",
+    "unsupported_items": "zero vectors with explicit support=0"
+  },
+  "note": "Only U1 events are used; no U2/U3 data loaded. This is a frozen candidate representation, not validated C1."
+}

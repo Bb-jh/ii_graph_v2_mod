@@ -1,0 +1,83 @@
+{
+  "protocol_version": "recast_e1_05_root_ablation_selection_pilot_v1",
+  "exploratory": true,
+  "seed": 42,
+  "k": 3,
+  "dimension": 28,
+  "tau": 2.0,
+  "selection_users": 6369,
+  "selection_target_events": 20933,
+  "permutations": 199,
+  "results": [
+    {
+      "model": "behavior_only",
+      "k": 3,
+      "dimension": 28,
+      "cluster_sizes": "21990,3,2764",
+      "min_child_fraction": 0.0001211778486892596,
+      "structure_pass": 0,
+      "gain_nats": 0.17203720376633064,
+      "prior_ce_nats": 0.3176393400192994,
+      "history_ce_nats": 0.14560213625296875,
+      "gain_over_u1_degree_prior_nats": 0.17246379590891375,
+      "null_mean_nats": -0.10365614753360651,
+      "null_std_nats": 0.0027197587731638503,
+      "null_p": 0.005,
+      "maxT_p_exploratory": 0.005
+    },
+    {
+      "model": "content_only",
+      "k": 3,
+      "dimension": 28,
+      "cluster_sizes": "13120,6269,5368",
+      "min_child_fraction": 0.2168275639213152,
+      "structure_pass": 1,
+      "gain_nats": 0.05304211986015028,
+      "prior_ce_nats": 1.0632774431389154,
+      "history_ce_nats": 1.010235323278765,
+      "gain_over_u1_degree_prior_nats": 0.053075264888742035,
+      "null_mean_nats": -0.16498737875691014,
+      "null_std_nats": 0.003898663003760339,
+      "null_p": 0.005,
+      "maxT_p_exploratory": 0.005
+    },
+    {
+      "model": "content_predictive",
+      "k": 3,
+      "dimension": 28,
+      "cluster_sizes": "2443,2639,19675",
+      "min_child_fraction": 0.09867916144928707,
+      "structure_pass": 1,
+      "gain_nats": 0.2282494177409719,
+      "prior_ce_nats": 0.5598879028110023,
+      "history_ce_nats": 0.3316384850700304,
+      "gain_over_u1_degree_prior_nats": 0.22851635992801383,
+      "null_mean_nats": -0.17108823402028267,
+      "null_std_nats": 0.003537288985676234,
+      "null_p": 0.005,
+      "maxT_p_exploratory": 0.005
+    }
+  ],
+  "inputs_sha256": {
+    "shared_data/Industrial_and_Scientific/5core_v2/train.jsonl": "26a01932cf38b088072b24472152d37c8334d803f5428ab2ee25e636fdf01f87",
+    "shared_data/Industrial_and_Scientific/5core_v2/item_mapping.tsv": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7",
+    "shared_data/Industrial_and_Scientific/5core_v2/clip_vit_b32_aligned.npz": "ba718902d8d8336cc8117033ad685d664164de4207552386011955815cd6f320",
+    "outputs/recast_validation/e1/user_split.tsv": "0d48f41beea479d3578a56cac3c25e1bfe90e4b7c08389a0a5498576226b6839",
+    "outputs/recast_validation/e1/behavior/behavior_u1.npz": "30606f36e128b6dac55fc4f6f9ec9504970c7c6581255b7deff219042a08b1a3",
+    "outputs/recast_validation/e1/content/content_oof_e1.npz": "5330270b386c98988c19f1fe800dcb06ce2ba1ae9b4cc268bd09eac9e5a4cd0c",
+    "outputs/recast_validation/e1/directions/direction_candidates_e1.npz": "134a017d4b1f6f0550e18810cdac12a51d529db466b6ebdd46a13078f93e46e2",
+    "outputs/recast_validation/e1/u2_validation/direction_u2_validation.tsv": "c0135625017173ac1f07146031b04523e9617173ef41494e5c6ab23bc728ff94",
+    "outputs/recast_validation/e1/root_quality/root_quality_manifest.json": "a5317af6d6dc3d9181f6996ffb14838b8981764749c52104c141a980e46686f0"
+  },
+  "table_sha256": "4e054061af2ff595c062f4c9cb43c2a29605ad16e75c0b80e849aceb2afe76e7",
+  "artifact_sha256": "50e4b6ec2a3de0da6d8f6add238590e639a1422a8a286e83a277e154069d9e01",
+  "limitations": [
+    "Only U2-selection loaded; U2-evaluation and U3 are never accessed.",
+    "U2-selection previously screened directions and k; all significance is exploratory.",
+    "All methods have equal dimensionality/k but not equal information content or matched cluster balance.",
+    "PCA content baseline uses raw CLIP and missing-image mask; no hyperparameter tuning.",
+    "Null shuffles target slots, preserving target-side item frequency and user target counts, not full bipartite degree sequence.",
+    "Popularity comparator is a U1-degree-weighted prior, NOT a conditional popularity model.",
+    "No node-local recursion, formal MDL, cold-item evaluation, or final C1 proof."
+  ]
+}

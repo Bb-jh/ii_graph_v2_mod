@@ -1,0 +1,117 @@
+{
+  "protocol_version": "recast_e1_root_pilot_v1",
+  "complete": true,
+  "seed": 42,
+  "variant": "raw",
+  "tau": 2.0,
+  "permutations": 999,
+  "u2_selection_users": 6369,
+  "u2_evaluation_users": 6370,
+  "selection_target_events": 20933,
+  "evaluation_target_events": 20869,
+  "selected_directions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    24,
+    26,
+    27,
+    28,
+    30,
+    31
+  ],
+  "candidate_k": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "chosen_k": 4,
+  "selection_pass": true,
+  "candidates": {
+    "2": {
+      "sizes": [
+        20122,
+        4635
+      ],
+      "selection_gain_nats": 0.21383095714565076,
+      "selection_maxT_p": 0.001,
+      "evaluation_gain_nats": 0.21337549564860864,
+      "evaluation_p_descriptive": 0.001
+    },
+    "3": {
+      "sizes": [
+        2443,
+        2639,
+        19675
+      ],
+      "selection_gain_nats": 0.2282494177409719,
+      "selection_maxT_p": 0.001,
+      "evaluation_gain_nats": 0.2326665565076957,
+      "evaluation_p_descriptive": 0.001
+    },
+    "4": {
+      "sizes": [
+        15522,
+        2322,
+        6910,
+        3
+      ],
+      "selection_gain_nats": 0.3572695320574537,
+      "selection_maxT_p": 0.001,
+      "evaluation_gain_nats": 0.3566643523200456,
+      "evaluation_p_descriptive": 0.001
+    },
+    "5": {
+      "sizes": [
+        20423,
+        3,
+        4028,
+        299,
+        4
+      ],
+      "selection_gain_nats": 0.20824510802098983,
+      "selection_maxT_p": 0.001,
+      "evaluation_gain_nats": 0.2083242649806118,
+      "evaluation_p_descriptive": 0.001
+    }
+  },
+  "input_sha256": {
+    "shared_data/Industrial_and_Scientific/5core_v2/train.jsonl": "26a01932cf38b088072b24472152d37c8334d803f5428ab2ee25e636fdf01f87",
+    "shared_data/Industrial_and_Scientific/5core_v2/item_mapping.tsv": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7",
+    "outputs/recast_validation/e1/user_split.tsv": "0d48f41beea479d3578a56cac3c25e1bfe90e4b7c08389a0a5498576226b6839",
+    "outputs/recast_validation/e1/directions/direction_candidates_e1.npz": "134a017d4b1f6f0550e18810cdac12a51d529db466b6ebdd46a13078f93e46e2",
+    "outputs/recast_validation/e1/u2_validation/direction_u2_validation.tsv": "c0135625017173ac1f07146031b04523e9617173ef41494e5c6ab23bc728ff94",
+    "outputs/recast_validation/e1/behavior/behavior_u1.npz": "30606f36e128b6dac55fc4f6f9ec9504970c7c6581255b7deff219042a08b1a3"
+  },
+  "table_sha256": "68b6e58739789482df4b6093576dfca2e70bef860029fb107aae1f6c29403f28",
+  "artifact_sha256": "1007ae335d18b90ea41a36cb6ab852342abddf849d1e9df0b75ca1dcf06af89d",
+  "limitations": [
+    "Exploratory global root split; not node-local recursive C1, no MDL.",
+    "U2-selection was previously used to screen directions in E1-03b; maxT only corrects k selection conditional on that screen, not joint direction/k selection.",
+    "U2-evaluation users are disjoint from U2-selection and have not been used for tuning in this script; repeated human-in-the-loop evaluation can invalidate confirmatory status.",
+    "Target-slot permutation preserves target item frequencies and user target counts, not full bipartite degree sequence.",
+    "U1 SVD teacher is transductive; U3 is not accessed.",
+    "No popularity-only predictor, full degree-preserving edge-swap null, or cold-item validation in this pilot.",
+    "History predictor uses fixed Dirichlet-smoothed child histogram; tau is preselected, not tuned."
+  ]
+}

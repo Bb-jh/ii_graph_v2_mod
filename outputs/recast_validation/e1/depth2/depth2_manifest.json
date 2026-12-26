@@ -1,0 +1,412 @@
+{
+  "protocol_version": "recast_e1_06_node_local_pilot_v1",
+  "complete": true,
+  "exploratory": true,
+  "seed": 42,
+  "root_model": "content_predictive",
+  "root_realizability": {
+    "behavior_only": {
+      "items": 24757,
+      "classes": [
+        3956,
+        4574,
+        16227
+      ],
+      "oof_ce_nats": 0.49734309462676535,
+      "prior_ce_nats": 0.8819249452798132,
+      "oof_gain_nats": 0.3845818506530479,
+      "normalized_realizability": 0.4360709521954042,
+      "oof_accuracy": 0.8100335258714707,
+      "note": "OOF items, but U1 teacher is transductive"
+    },
+    "content_only": {
+      "items": 24757,
+      "classes": [
+        11570,
+        7955,
+        5232
+      ],
+      "oof_ce_nats": 0.0757770733158709,
+      "prior_ce_nats": 1.0487846524674451,
+      "oof_gain_nats": 0.9730075791515742,
+      "normalized_realizability": 0.9277477286327632,
+      "oof_accuracy": 0.985418265541059,
+      "note": "OOF items, but U1 teacher is transductive"
+    },
+    "content_predictive": {
+      "items": 24757,
+      "classes": [
+        18252,
+        4061,
+        2444
+      ],
+      "oof_ce_nats": 0.4036427449790932,
+      "prior_ce_nats": 0.7498413716957403,
+      "oof_gain_nats": 0.3461986267166471,
+      "normalized_realizability": 0.46169581965547046,
+      "oof_accuracy": 0.8576160277901199,
+      "note": "OOF items, but U1 teacher is transductive"
+    }
+  },
+  "depth2_candidates": [
+    {
+      "parent": 0,
+      "parent_items": 18252,
+      "k": 2,
+      "node_local_dims": 16,
+      "cluster_sizes": "15813,2439",
+      "min_child_fraction": 0.133629191321499,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 272451.375,
+      "target_events": 14514,
+      "child_target_events": [
+        13160,
+        1354
+      ],
+      "child_target_users": [
+        5133,
+        702
+      ],
+      "prior_ce_nats": 0.31008259890161294,
+      "history_ce_nats": 0.21091572840483516,
+      "gain_nats": 0.09916687049677773
+    },
+    {
+      "parent": 0,
+      "parent_items": 18252,
+      "k": 3,
+      "node_local_dims": 16,
+      "cluster_sizes": "4004,2214,12034",
+      "min_child_fraction": 0.12130177514792899,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 261066.21875,
+      "target_events": 14514,
+      "child_target_events": [
+        5759,
+        1221,
+        7534
+      ],
+      "child_target_users": [
+        3434,
+        604,
+        4088
+      ],
+      "prior_ce_nats": 0.915378109930004,
+      "history_ce_nats": 0.8269659669061861,
+      "gain_nats": 0.08841214302381832
+    },
+    {
+      "parent": 0,
+      "parent_items": 18252,
+      "k": 4,
+      "node_local_dims": 16,
+      "cluster_sizes": "10799,2136,4140,1177",
+      "min_child_fraction": 0.06448608371685295,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 253337.90625,
+      "target_events": 14514,
+      "child_target_events": [
+        6312,
+        1178,
+        6133,
+        891
+      ],
+      "child_target_users": [
+        3709,
+        573,
+        3607,
+        745
+      ],
+      "prior_ce_nats": 1.1012518513417466,
+      "history_ce_nats": 1.0201050805850127,
+      "gain_nats": 0.08114677075673377
+    },
+    {
+      "parent": 0,
+      "parent_items": 18252,
+      "k": 5,
+      "node_local_dims": 16,
+      "cluster_sizes": "1014,5066,9126,913,2133",
+      "min_child_fraction": 0.05002191540653079,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 247220.921875,
+      "target_events": 14514,
+      "child_target_events": [
+        787,
+        3196,
+        7596,
+        1759,
+        1176
+      ],
+      "child_target_users": [
+        667,
+        2196,
+        4036,
+        1431,
+        569
+      ],
+      "prior_ce_nats": 1.289501313397523,
+      "history_ce_nats": 1.20919940247829,
+      "gain_nats": 0.0803019109192331
+    },
+    {
+      "parent": 1,
+      "parent_items": 4061,
+      "k": 2,
+      "node_local_dims": 16,
+      "cluster_sizes": "3764,297",
+      "min_child_fraction": 0.07313469588771239,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 61718.046875,
+      "target_events": 4694,
+      "child_target_events": [
+        4341,
+        353
+      ],
+      "child_target_users": [
+        1833,
+        203
+      ],
+      "prior_ce_nats": 0.26689285882608116,
+      "history_ce_nats": 0.18743154385144936,
+      "gain_nats": 0.07946131497463178
+    },
+    {
+      "parent": 1,
+      "parent_items": 4061,
+      "k": 3,
+      "node_local_dims": 16,
+      "cluster_sizes": "3539,287,235",
+      "min_child_fraction": 0.0578675203151933,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 59299.171875,
+      "target_events": 4694,
+      "child_target_events": [
+        2694,
+        344,
+        1656
+      ],
+      "child_target_users": [
+        1512,
+        195,
+        1036
+      ],
+      "prior_ce_nats": 0.8777649322895683,
+      "history_ce_nats": 0.8278590991486787,
+      "gain_nats": 0.04990583314088969
+    },
+    {
+      "parent": 1,
+      "parent_items": 4061,
+      "k": 4,
+      "node_local_dims": 16,
+      "cluster_sizes": "3291,269,204,297",
+      "min_child_fraction": 0.05023393252893376,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 57095.453125,
+      "target_events": 4694,
+      "child_target_events": [
+        2319,
+        287,
+        209,
+        1879
+      ],
+      "child_target_users": [
+        1373,
+        145,
+        183,
+        1128
+      ],
+      "prior_ce_nats": 1.0242731270510657,
+      "history_ce_nats": 0.9732722830260829,
+      "gain_nats": 0.05100084402498261
+    },
+    {
+      "parent": 1,
+      "parent_items": 4061,
+      "k": 5,
+      "node_local_dims": 16,
+      "cluster_sizes": "3120,252,204,281,204",
+      "min_child_fraction": 0.05023393252893376,
+      "structure_pass": 1,
+      "support_pass": 1,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 1,
+      "inertia": 55889.828125,
+      "target_events": 4694,
+      "child_target_events": [
+        2166,
+        278,
+        217,
+        1883,
+        150
+      ],
+      "child_target_users": [
+        1285,
+        136,
+        191,
+        1122,
+        142
+      ],
+      "prior_ce_nats": 1.1428436463454166,
+      "history_ce_nats": 1.0965775250163219,
+      "gain_nats": 0.04626612132909419
+    },
+    {
+      "parent": 2,
+      "parent_items": 2444,
+      "k": 2,
+      "node_local_dims": 16,
+      "cluster_sizes": "123,2321",
+      "min_child_fraction": 0.05032733224222586,
+      "structure_pass": 1,
+      "support_pass": 0,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 0,
+      "inertia": 36013.3828125,
+      "target_events": 1725,
+      "child_target_events": [
+        55,
+        1670
+      ],
+      "child_target_users": [
+        49,
+        534
+      ],
+      "prior_ce_nats": 0.14123625742508977,
+      "history_ce_nats": 0.13711273516884778,
+      "gain_nats": 0.004123522256241968
+    },
+    {
+      "parent": 2,
+      "parent_items": 2444,
+      "k": 3,
+      "node_local_dims": 16,
+      "cluster_sizes": "1424,123,897",
+      "min_child_fraction": 0.05032733224222586,
+      "structure_pass": 1,
+      "support_pass": 0,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 0,
+      "inertia": 34366.859375,
+      "target_events": 1725,
+      "child_target_events": [
+        855,
+        54,
+        816
+      ],
+      "child_target_users": [
+        412,
+        46,
+        349
+      ],
+      "prior_ce_nats": 0.8104366653005195,
+      "history_ce_nats": 0.7749103179276529,
+      "gain_nats": 0.03552634737286678
+    },
+    {
+      "parent": 2,
+      "parent_items": 2444,
+      "k": 4,
+      "node_local_dims": 16,
+      "cluster_sizes": "123,123,828,1370",
+      "min_child_fraction": 0.05032733224222586,
+      "structure_pass": 1,
+      "support_pass": 0,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 0,
+      "inertia": 32743.626953125,
+      "target_events": 1725,
+      "child_target_events": [
+        57,
+        54,
+        776,
+        838
+      ],
+      "child_target_users": [
+        52,
+        51,
+        338,
+        395
+      ],
+      "prior_ce_nats": 0.9312083248087905,
+      "history_ce_nats": 0.9084767584454233,
+      "gain_nats": 0.022731566363367116
+    },
+    {
+      "parent": 2,
+      "parent_items": 2444,
+      "k": 5,
+      "node_local_dims": 16,
+      "cluster_sizes": "791,1284,123,123,123",
+      "min_child_fraction": 0.05032733224222586,
+      "structure_pass": 1,
+      "support_pass": 0,
+      "positive_gain": 1,
+      "candidate_pass_exploratory": 0,
+      "inertia": 31727.013671875,
+      "target_events": 1725,
+      "child_target_events": [
+        781,
+        781,
+        62,
+        47,
+        54
+      ],
+      "child_target_users": [
+        329,
+        381,
+        54,
+        45,
+        51
+      ],
+      "prior_ce_nats": 1.043683123849346,
+      "history_ce_nats": 1.028232009248962,
+      "gain_nats": 0.015451114600384157
+    }
+  ],
+  "selection_users": 6369,
+  "selection_target_events": 20933,
+  "inputs_sha256": {
+    "outputs/recast_validation/e1/controlled/controlled_root_labels.npz": "f821fbc35f68a129febf2d8b9c1e0714df8486470ff2a290b4e6a70f789d9114",
+    "outputs/recast_validation/e1/behavior/behavior_u1.npz": "30606f36e128b6dac55fc4f6f9ec9504970c7c6581255b7deff219042a08b1a3",
+    "outputs/recast_validation/e1/content/content_oof_e1.npz": "5330270b386c98988c19f1fe800dcb06ce2ba1ae9b4cc268bd09eac9e5a4cd0c",
+    "outputs/recast_validation/e1/directions/direction_candidates_e1.npz": "134a017d4b1f6f0550e18810cdac12a51d529db466b6ebdd46a13078f93e46e2",
+    "shared_data/Industrial_and_Scientific/5core_v2/clip_vit_b32_aligned.npz": "ba718902d8d8336cc8117033ad685d664164de4207552386011955815cd6f320",
+    "shared_data/Industrial_and_Scientific/5core_v2/item_mapping.tsv": "d21528f474b33749aecfc48ab4e93e78450c93ec2da05642522354f6efc37fd7",
+    "shared_data/Industrial_and_Scientific/5core_v2/train.jsonl": "26a01932cf38b088072b24472152d37c8334d803f5428ab2ee25e636fdf01f87",
+    "outputs/recast_validation/e1/user_split.tsv": "0d48f41beea479d3578a56cac3c25e1bfe90e4b7c08389a0a5498576226b6839"
+  },
+  "artifact_sha256": "1ebbe01e502513ff01d4f9484572d6bf25fa223de3e7f82a795fb8060fb72991",
+  "table_sha256": "45de0b3c516290f94d53afffddd41ce32074a508f0bea32a03a8df5e2d1d3302",
+  "limitations": [
+    "Only U2-selection; U2-evaluation and U3 not loaded.",
+    "OOF content probe uses U1-derived transductive teacher labels.",
+    "Depth2 PCA is node-local, but MLP content predictor is global, not node-local refit.",
+    "Depth2 selection is exploratory: no Holm, null permutation, formal MDL, or stop decision.",
+    "Root and direction selection reused U2-selection; no confirmatory inference.",
+    "Constrained K-means uses heuristic capacity repair, not exact solver.",
+    "Target CE prior estimated on U2-selection target events; this is a descriptive pilot."
+  ]
+}
